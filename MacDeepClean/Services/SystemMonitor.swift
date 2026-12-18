@@ -19,6 +19,27 @@ final class SystemMonitor {
     private(set) var batteryLevel: Double?
     private(set) var batteryCharging = false
 
+    struct Sample: Identifiable {
+        let id: Int
+        let cpu: Double
+        let memory: Double
+    }
+
+    /// The last two minutes, oldest first, for the charts.
+    private(set) var history: [Sample] = []
+    static let historyLength = 60
+    private(set) var thermalState: ProcessInfo.ThermalState = .nominal
+    private(set) var lowPowerMode = false
+    private(set) var startedAt: Date?
+
+    let coreCount = ProcessInfo.processInfo.activeProcessorCount
+    let systemVersion: String = {
+        let version = ProcessInfo.processInfo.operatingSystemVersion
+        let parts = [version.majorVersion, version.minorVersion] + (version.patchVersion > 0 ? [version.patchVersion] : [])
+        return parts.map(String.init).joined(separator: ".")
+    }()
+    let computerName = Host.current().localizedName ?? ""
+
     private var previousTicks: (busy: UInt64, total: UInt64)?
     private var timer: Timer?
     private var samples = 0
@@ -41,7 +62,16 @@ final class SystemMonitor {
         if samples % 5 == 1 { readDisk() }
         readMemory()
         readCPU()
-        if samples % 5 == 1 { readBattery() }
+        if samples % 5 == 1 {
+            readBattery()
+            thermalState = ProcessInfo.processInfo.thermalState
+            lowPowerMode = ProcessInfo.processInfo.isLowPowerModeEnabled
+        }
+        if startedAt == nil { startedAt = Self.bootTime() }
+        if let cpuLoad {
+            history.append(Sample(id: samples, cpu: cpuLoad, memory: memoryUsedFraction))
+            if history.count > Self.historyLength { history.removeFirst(history.count - Self.historyLength) }
+        }
     }
 
     func readDisk() {
@@ -89,6 +119,13 @@ final class SystemMonitor {
             cpuLoad = Double(busy - previous.busy) / Double(total - previous.total)
         }
         previousTicks = (busy, total)
+    }
+
+    private static func bootTime() -> Date? {
+        var time = timeval()
+        var size = MemoryLayout<timeval>.size
+        guard sysctlbyname("kern.boottime", &time, &size, nil, 0) == 0, time.tv_sec > 0 else { return nil }
+        return Date(timeIntervalSince1970: TimeInterval(time.tv_sec))
     }
 
     private func readBattery() {

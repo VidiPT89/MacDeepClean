@@ -225,13 +225,16 @@ struct HistoryView: View {
     @Environment(AppModel.self) private var model
     @State private var appeared = false
     @State private var expanded = Set<UUID>()
+    @State private var showsAll = Set<UUID>()
+    @State private var exportsPaths = false
+    private static let listedItems = 12
 
     private var accent: Color { AppModule.history.accent }
     private var total: Int64 { model.history.reduce(0) { $0 + $1.bytesFreed } }
 
     var body: some View {
         ModulePage(module: .history) {
-            EmptyView()
+            if !model.history.isEmpty { exportMenu }
         } content: {
             if model.history.isEmpty {
                 EmptyState(symbol: AppModule.history.symbol, accent: accent, title: L("No cleanups yet"),
@@ -252,6 +255,87 @@ struct HistoryView: View {
             EmptyView()
         }
         .onAppear { appeared = true }
+    }
+
+    private var exportMenu: some View {
+        Menu {
+            Button(L("As a Spreadsheet (CSV)…")) { model.exportHistory(.csv, includePaths: exportsPaths) }
+            Button(L("As JSON…")) { model.exportHistory(.json, includePaths: exportsPaths) }
+            Divider()
+            Toggle(L("Include File Names and Locations"), isOn: $exportsPaths)
+        } label: {
+            Label(L("Export"), systemImage: "square.and.arrow.up")
+        }
+        .menuStyle(.borderlessButton)
+        .fixedSize()
+        .help(L("Saves the history to a file you choose. File names are left out unless you include them."))
+        .accessibilityIdentifier("exportHistory")
+    }
+
+    /// What a cleanup moved to the Trash, each with a way back.
+    @ViewBuilder
+    private func trashed(_ items: [TrashedItem], in entry: HistoryEntry) -> some View {
+        let all = showsAll.contains(entry.id)
+        let listed = all ? items : Array(items.prefix(Self.listedItems))
+        let states = Dictionary(uniqueKeysWithValues: listed.map { ($0.id, model.canRestore ? model.restoreProblem($0) : nil) })
+        let ready = model.canRestore ? items.filter { model.restoreProblem($0) == nil } : []
+        VStack(alignment: .leading, spacing: Tokens.Spacing.s) {
+            Divider()
+            HStack {
+                Text(L("Moved to the Trash")).font(Tokens.Typography.captionStrong)
+                    .foregroundStyle(Tokens.Palette.textSecondary)
+                Spacer()
+                if ready.count > 1 {
+                    Button(L("Put All Back")) { model.restore(ready, from: entry) }
+                        .buttonStyle(SecondaryButtonStyle())
+                        .accessibilityIdentifier("putAllBack")
+                }
+            }
+            if !model.canRestore {
+                InfoBanner(symbol: "lock.fill",
+                           text: L("Putting items back needs Full Disk Access. Until then, you can take them out of the Trash in Finder."))
+            }
+            ForEach(listed) { item in
+                HStack(spacing: Tokens.Spacing.m) {
+                    Image(systemName: item.category.symbol).foregroundStyle(item.category.accent)
+                        .frame(width: Tokens.Size.rowIcon)
+                        .accessibilityHidden(true)
+                    VStack(alignment: .leading, spacing: Tokens.Spacing.xxs) {
+                        Text(item.name).font(Tokens.Typography.body).lineLimit(1).truncationMode(.middle)
+                        Text(Fmt.path(URL(fileURLWithPath: item.originalPath).deletingLastPathComponent()))
+                            .font(Tokens.Typography.mono).foregroundStyle(Tokens.Palette.textTertiary)
+                            .lineLimit(1).truncationMode(.middle)
+                    }
+                    Spacer(minLength: Tokens.Spacing.s)
+                    Text(Fmt.bytes(item.size)).font(Tokens.Typography.caption).monospacedDigit()
+                        .foregroundStyle(Tokens.Palette.textSecondary)
+                    if let problem = states[item.id] ?? nil {
+                        Text(problem.title).font(Tokens.Typography.caption).foregroundStyle(Tokens.Palette.textTertiary)
+                            .help(problem.message)
+                    } else {
+                        Button(L("Put Back")) { model.restore([item], from: entry) }
+                            .buttonStyle(SecondaryButtonStyle())
+                            .disabled(!model.canRestore)
+                            .accessibilityLabel(L("Put back %@", item.name))
+                            .accessibilityIdentifier("putBack")
+                    }
+                }
+                .contextMenu {
+                    Button(L("Show in Finder")) { SystemLinks.reveal(URL(fileURLWithPath: item.trashedPath)) }
+                }
+            }
+            if items.count > Self.listedItems, !all {
+                Button(L("Show all %lld items", items.count)) {
+                    withAnimation(Tokens.Motion.snappy) { _ = showsAll.insert(entry.id) }
+                }
+                .buttonStyle(.link)
+            }
+            if entry.itemCount > items.count {
+                Text(L("Only the largest items of this cleanup are listed. The rest are in the Trash too."))
+                    .font(Tokens.Typography.caption).foregroundStyle(Tokens.Palette.textTertiary)
+            }
+        }
+        .padding(.leading, Tokens.Spacing.xl)
     }
 
     private var summary: some View {
@@ -320,12 +404,12 @@ struct HistoryView: View {
                             Image(systemName: "chevron.right").font(Tokens.Typography.caption)
                                 .rotationEffect(.degrees(isOpen ? 90 : 0))
                                 .foregroundStyle(Tokens.Palette.textTertiary)
-                                .opacity(entry.categories.isEmpty ? 0 : 1)
+                                .opacity(entry.categories.isEmpty && entry.items == nil ? 0 : 1)
                         }
                         .contentShape(Rectangle())
                     }
                     .buttonStyle(.plain)
-                    .disabled(entry.categories.isEmpty)
+                    .disabled(entry.categories.isEmpty && entry.items == nil)
                     .accessibilityIdentifier("historyEntry")
 
                     if isOpen {
@@ -341,6 +425,7 @@ struct HistoryView: View {
                             .padding(.leading, Tokens.Spacing.xl)
                             .accessibilityElement(children: .combine)
                         }
+                        if let items = entry.items, !items.isEmpty { trashed(items, in: entry) }
                     }
                 }
                 .card(padding: Tokens.Spacing.m)

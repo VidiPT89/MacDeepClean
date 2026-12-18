@@ -17,6 +17,7 @@
 		290B8E9DE9C6770592FABC45 /* AppsViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6239044D67DA74BD3B134EDF /* AppsViews.swift */; };
 		29278F141AE0D8C775A32F35 /* Components.swift in Sources */ = {isa = PBXBuildFile; fileRef = DA35A292D51A381BACB3B933 /* Components.swift */; };
 		33C05C52045CBAE4F23F3C07 /* SystemMonitor.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB707B40EC349265CDB7C49C /* SystemMonitor.swift */; };
+		3A22AF55DBA938943212AE5F /* MonitorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 20D2A9B7808DF8DFF682CC3A /* MonitorView.swift */; };
 		4B44EC53C833AE509E59D7AF /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 226FCD9A5661CC28F9376AE4 /* Localizable.xcstrings */; };
 		5B0CE243DBD33232561FE8FD /* Texts.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1248030BF0B2BA677D38ABE3 /* Texts.swift */; };
 		5DA2B1DED8B9F3CD87CDAB58 /* Tokens.swift in Sources */ = {isa = PBXBuildFile; fileRef = 54EC8E660D2154EB1F01A21F /* Tokens.swift */; };
@@ -57,6 +58,7 @@
 /* Begin PBXFileReference section */
 		0342090CCD316AB1C16DADD4 /* AppSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppSettings.swift; sourceTree = "<group>"; };
 		1248030BF0B2BA677D38ABE3 /* Texts.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Texts.swift; sourceTree = "<group>"; };
+		20D2A9B7808DF8DFF682CC3A /* MonitorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MonitorView.swift; sourceTree = "<group>"; };
 		226FCD9A5661CC28F9376AE4 /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
 		335D14B8B981025ADD3CAC47 /* SplashView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SplashView.swift; sourceTree = "<group>"; };
 		3619848B764EF6C9FAB30454 /* AppEnvironment.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppEnvironment.swift; sourceTree = "<group>"; };
@@ -118,6 +120,7 @@
 				5FD4A14A63780E8E52CC7DDB /* CleanFlow.swift */,
 				3B9EA6FD3FE4E50C2093084E /* DiskMapView.swift */,
 				36FD76F01B18ABD60DD876EA /* ItemListView.swift */,
+				20D2A9B7808DF8DFF682CC3A /* MonitorView.swift */,
 				F3C7163573299ABD688EB3E8 /* OnboardingView.swift */,
 				E98419D3A5629D136F9484B9 /* PersonalFilesViews.swift */,
 				9A7926A6EB8C3317C0402B6A /* SettingsView.swift */,
@@ -378,6 +381,7 @@
 				E0DF25840707F7463884A7DD /* LanguageManager.swift in Sources */,
 				14CFBE6147820343ADFC4C78 /* MacDeepCleanApp.swift in Sources */,
 				B40DDB9768AB5228FB288A4E /* MenuBarPanel.swift in Sources */,
+				3A22AF55DBA938943212AE5F /* MonitorView.swift in Sources */,
 				1BC6F0D5395276898949E1B7 /* OnboardingView.swift in Sources */,
 				D054A946DE665CB0DB375BEE /* PersonalFilesViews.swift in Sources */,
 				9FC10B9FB8F015F3FA676B57 /* Platform.swift in Sources */,

@@ -86,6 +86,23 @@
         }
       }
     },
+    "%@ of %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ of %@"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ de %@"
+          }
+        }
+      }
+    },
     "%@ recoverable" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -137,6 +154,23 @@
         }
       }
     },
+    "%@, last two minutes" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@, last two minutes"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@, últimos dois minutos"
+          }
+        }
+      }
+    },
     "%lld copies" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -150,6 +184,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%lld cópias"
+          }
+        }
+      }
+    },
+    "%lld cores" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld cores"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld núcleos"
           }
         }
       }
@@ -218,6 +269,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%lld itens"
+          }
+        }
+      }
+    },
+    "%lld items could not be put back. They are still in the Trash, unless it was emptied." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld items could not be put back. They are still in the Trash, unless it was emptied."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não foi possível repor %lld itens. Continuam no Lixo, a menos que este tenha sido esvaziado."
           }
         }
       }
@@ -443,6 +511,23 @@
         }
       }
     },
+    "Activity Monitor shows which apps are using the processor and the memory." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Activity Monitor shows which apps are using the processor and the memory."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O Monitor de Atividade mostra que aplicações estão a usar o processador e a memória."
+          }
+        }
+      }
+    },
     "Add Folder…" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -647,6 +732,40 @@
         }
       }
     },
+    "As JSON…" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "As JSON…"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Como JSON…"
+          }
+        }
+      }
+    },
+    "As a Spreadsheet (CSV)…" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "As a Spreadsheet (CSV)…"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Como folha de cálculo (CSV)…"
+          }
+        }
+      }
+    },
     "Attachments you opened in Mail. The originals stay in your messages." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -847,6 +966,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Cancelar"
+          }
+        }
+      }
+    },
+    "Cannot be put back" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cannot be put back"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não é possível repor"
+          }
+        }
+      }
+    },
+    "Changed since the scan" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Changed since the scan"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alterado depois da análise"
           }
         }
       }
@@ -1786,6 +1939,23 @@
         }
       }
     },
+    "Export" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Export"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Exportar"
+          }
+        }
+      }
+    },
     "Files" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -2024,6 +2194,23 @@
         }
       }
     },
+    "High" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "High"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Elevado"
+          }
+        }
+      }
+    },
     "History" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -2126,6 +2313,23 @@
         }
       }
     },
+    "Include File Names and Locations" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Include File Names and Locations"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Incluir nomes e localizações dos ficheiros"
+          }
+        }
+      }
+    },
     "Included in Smart Scan" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -2190,6 +2394,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Itens que escolheu no mapa do disco."
+          }
+        }
+      }
+    },
+    "Its place is taken" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Its place is taken"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O lugar está ocupado"
           }
         }
       }
@@ -2585,6 +2806,23 @@
         }
       }
     },
+    "Low Power Mode" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Low Power Mode"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Modo de baixo consumo"
+          }
+        }
+      }
+    },
     "Mac Health" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -2874,6 +3112,23 @@
         }
       }
     },
+    "Monitor" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Monitor"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Monitor"
+          }
+        }
+      }
+    },
     "Month" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -2955,6 +3210,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Mover para o Lixo…"
+          }
+        }
+      }
+    },
+    "Moved to the Trash" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Moved to the Trash"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Movidos para o Lixo"
           }
         }
       }
@@ -3163,6 +3435,23 @@
         }
       }
     },
+    "No longer in the Trash" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No longer in the Trash"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Já não está no Lixo"
+          }
+        }
+      }
+    },
     "No program" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -3176,6 +3465,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Sem programa"
+          }
+        }
+      }
+    },
+    "Normal" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Normal"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Normal"
           }
         }
       }
@@ -3333,6 +3639,23 @@
         }
       }
     },
+    "Off" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Off"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Desligado"
+          }
+        }
+      }
+    },
     "Old installers" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -3363,6 +3686,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "node_modules antigos"
+          }
+        }
+      }
+    },
+    "On" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "On"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ligado"
           }
         }
       }
@@ -3452,6 +3792,23 @@
         }
       }
     },
+    "Only the largest items of this cleanup are listed. The rest are in the Trash too." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Only the largest items of this cleanup are listed. The rest are in the Trash too."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Só os maiores itens desta limpeza estão listados. Os restantes também estão no Lixo."
+          }
+        }
+      }
+    },
     "Open %@" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -3465,6 +3822,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Abrir %@"
+          }
+        }
+      }
+    },
+    "Open Activity Monitor" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open Activity Monitor"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abrir o Monitor de Atividade"
           }
         }
       }
@@ -3601,6 +3975,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Abre Definições do Sistema › Geral › Itens de início de sessão."
+          }
+        }
+      }
+    },
+    "Opens System Settings › General › Storage." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Opens System Settings › General › Storage."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abre Definições do Sistema › Geral › Armazenamento."
           }
         }
       }
@@ -3860,6 +4251,23 @@
         }
       }
     },
+    "Processor, memory, disk and battery, as macOS reports them." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Processor, memory, disk and battery, as macOS reports them."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Processador, memória, disco e bateria, tal como o macOS os indica."
+          }
+        }
+      }
+    },
     "Program missing" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -3958,6 +4366,74 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Localização protegida"
+          }
+        }
+      }
+    },
+    "Put All Back" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Put All Back"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Repor tudo"
+          }
+        }
+      }
+    },
+    "Put Back" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Put Back"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Repor"
+          }
+        }
+      }
+    },
+    "Put back %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Put back %@"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Repor %@"
+          }
+        }
+      }
+    },
+    "Putting items back needs Full Disk Access. Until then, you can take them out of the Trash in Finder." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Putting items back needs Full Disk Access. Until then, you can take them out of the Trash in Finder."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Repor itens requer Acesso Total ao Disco. Até lá, pode retirá-los do Lixo no Finder."
           }
         }
       }
@@ -4302,6 +4778,23 @@
         }
       }
     },
+    "Running for" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Running for"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ligado há"
+          }
+        }
+      }
+    },
     "Safe" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -4315,6 +4808,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Seguro"
+          }
+        }
+      }
+    },
+    "Saves the history to a file you choose. File names are left out unless you include them." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Saves the history to a file you choose. File names are left out unless you include them."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Guarda o histórico num ficheiro à sua escolha. Os nomes dos ficheiros ficam de fora, a menos que os inclua."
           }
         }
       }
@@ -4400,6 +4910,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Procurar aplicações"
+          }
+        }
+      }
+    },
+    "See What Takes Up Space" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "See What Takes Up Space"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ver o que ocupa espaço"
           }
         }
       }
@@ -4540,6 +5067,23 @@
         }
       }
     },
+    "Show all %lld items" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Show all %lld items"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mostrar os %lld itens"
+          }
+        }
+      }
+    },
     "Show in Finder" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -4608,6 +5152,23 @@
         }
       }
     },
+    "Slightly raised" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Slightly raised"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ligeiramente elevado"
+          }
+        }
+      }
+    },
     "Smaller items" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -4655,6 +5216,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "A Análise Inteligente verifica de uma vez todas as categorias seguras."
+          }
+        }
+      }
+    },
+    "Something else now sits where this item used to be. Nothing was replaced; the item is still in the Trash." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Something else now sits where this item used to be. Nothing was replaced; the item is still in the Trash."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Há agora outra coisa no lugar onde este item estava. Nada foi substituído; o item continua no Lixo."
           }
         }
       }
@@ -4727,6 +5305,23 @@
         }
       }
     },
+    "Startup disk" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Startup disk"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Disco de arranque"
+          }
+        }
+      }
+    },
     "Stays" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -4774,6 +5369,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Parado antes de chegar a este item"
+          }
+        }
+      }
+    },
+    "Storage Settings" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Storage Settings"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Definições de armazenamento"
           }
         }
       }
@@ -4829,6 +5441,23 @@
         }
       }
     },
+    "System Monitor" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "System Monitor"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Monitor do Sistema"
+          }
+        }
+      }
+    },
     "System files, photo and music libraries, Mail, Messages, keychains, iCloud Drive and password managers are off limits." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -4859,6 +5488,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Serviços do sistema"
+          }
+        }
+      }
+    },
+    "Temperature state" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Temperature state"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Estado térmico"
           }
         }
       }
@@ -4961,6 +5607,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "O disco está a %@. Abra o MacDeepClean para ver o que pode ser removido."
+          }
+        }
+      }
+    },
+    "The history could not be saved there." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The history could not be saved there."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não foi possível guardar o histórico nesse local."
           }
         }
       }
@@ -5084,6 +5747,23 @@
         }
       }
     },
+    "This Mac" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This Mac"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Este Mac"
+          }
+        }
+      }
+    },
     "This app is part of the system. MacDeepClean never removes it." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -5114,6 +5794,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Não foi possível alterar este item."
+          }
+        }
+      }
+    },
+    "This item could not be put back. It is still in the Trash." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This item could not be put back. It is still in the Trash."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não foi possível repor este item. Continua no Lixo."
+          }
+        }
+      }
+    },
+    "This item is no longer in the Trash, so it cannot be put back." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This item is no longer in the Trash, so it cannot be put back."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Este item já não está no Lixo, por isso não pode ser reposto."
           }
         }
       }
@@ -5237,6 +5951,23 @@
         }
       }
     },
+    "Unavailable" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unavailable"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Indisponível"
+          }
+        }
+      }
+    },
     "Uninstall %@?" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -5288,6 +6019,23 @@
         }
       }
     },
+    "Used" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Used"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Usado"
+          }
+        }
+      }
+    },
     "Used %@" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -5318,6 +6066,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Versão %@"
+          }
+        }
+      }
+    },
+    "Very high" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Very high"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Muito elevado"
           }
         }
       }
@@ -5798,6 +6563,23 @@
         }
       }
     },
+    "free of %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "free of %@"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "livres de %@"
+          }
+        }
+      }
+    },
     "iPhone and iPad backups" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -5828,6 +6610,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "em uso"
+          }
+        }
+      }
+    },
+    "macOS" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS"
+          }
+        }
+      }
+    },
+    "macOS manages memory and the processor by itself. MacDeepClean shows these readings and does not try to change them." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS manages memory and the processor by itself. MacDeepClean shows these readings and does not try to change them."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O macOS gere sozinho a memória e o processador. O MacDeepClean mostra estas leituras e não tenta alterá-las."
           }
         }
       }

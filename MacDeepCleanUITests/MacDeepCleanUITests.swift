@@ -100,6 +100,18 @@ final class MacDeepCleanUITests: XCTestCase {
         open("history", titled: "History")
         XCTAssertTrue(waitFor("historyEntry", timeout: 20).exists)
         XCTAssertFalse(text(of: "historyTotal").isEmpty)
+
+        // What went to the Trash can be put back; with everything back, the cleanup leaves the history.
+        click("historyEntry", until: "the cleanup shows its items") { element("putAllBack").exists }
+        XCTAssertTrue(element("putBack").exists)
+        click("putAllBack", until: "everything is back in place") { element("emptyStateAction").exists }
+    }
+
+    func testSystemMonitorShowsLiveReadings() {
+        app.launch()
+        open("monitor", titled: "System Monitor")
+        XCTAssertTrue(app.staticTexts["This Mac"].waitForExistence(timeout: 10))
+        XCTAssertTrue(app.buttons["Open Activity Monitor"].exists)
     }
 
     func testReviewDetailsAndUntickAnItem() {

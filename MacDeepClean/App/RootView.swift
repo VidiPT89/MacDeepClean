@@ -130,6 +130,7 @@ struct MainView: View {
         case .leftovers: LeftoversView()
         case .startup: StartupView()
         case .history: HistoryView()
+        case .monitor: MonitorView()
         }
     }
 }

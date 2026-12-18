@@ -115,6 +115,8 @@ enum Tokens {
         static let illustration = CGSize(width: 180, height: 150)
         static let copyCell: CGFloat = 210
         static let diskGauge: CGFloat = 60
+        static let monitorChart: CGFloat = 96
+        static let monitorCard: CGFloat = 300
     }
 
     enum Shadow {
@@ -179,7 +181,7 @@ enum Tokens {
 
 /// The tools shown in the sidebar.
 enum AppModule: String, CaseIterable, Identifiable, Hashable {
-    case smartScan, systemJunk, developer, trash, largeFiles, duplicates, diskMap, uninstaller, leftovers, startup, history
+    case smartScan, systemJunk, developer, trash, largeFiles, duplicates, diskMap, uninstaller, leftovers, startup, history, monitor
 
     var id: String { rawValue }
 
@@ -192,7 +194,7 @@ enum AppModule: String, CaseIterable, Identifiable, Hashable {
         case .smartScan, .systemJunk, .developer, .trash: .cleaning
         case .largeFiles, .duplicates, .diskMap: .files
         case .uninstaller, .leftovers: .apps
-        case .startup, .history: .system
+        case .startup, .history, .monitor: .system
         }
     }
 
@@ -209,6 +211,7 @@ enum AppModule: String, CaseIterable, Identifiable, Hashable {
         case .leftovers: "puzzlepiece.extension.fill"
         case .startup: "power"
         case .history: "clock.arrow.circlepath"
+        case .monitor: "waveform.path.ecg"
         }
     }
 
@@ -226,6 +229,7 @@ enum AppModule: String, CaseIterable, Identifiable, Hashable {
         case .leftovers: Color(light: 0xCC3F86, dark: 0xF272B0)
         case .startup: Color(light: 0x16996B, dark: 0x3DDBA8)
         case .history: Color(light: 0x1C8FB8, dark: 0x45C4EA)
+        case .monitor: Color(light: 0x7350E0, dark: 0x9C82FF)
         }
     }
 }

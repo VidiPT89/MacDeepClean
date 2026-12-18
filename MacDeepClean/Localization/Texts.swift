@@ -6,7 +6,11 @@ import SwiftUI
 extension AppModule {
     /// The name in the sidebar, where there is less room.
     @MainActor var shortTitle: String {
-        self == .largeFiles ? L("Large Files") : title
+        switch self {
+        case .largeFiles: L("Large Files")
+        case .monitor: L("Monitor")
+        default: title
+        }
     }
 
     @MainActor var title: String {
@@ -22,6 +26,7 @@ extension AppModule {
         case .leftovers: L("Leftovers")
         case .startup: L("Startup Items")
         case .history: L("History")
+        case .monitor: L("System Monitor")
         }
     }
 
@@ -38,6 +43,7 @@ extension AppModule {
         case .leftovers: L("Files from apps that are no longer installed.")
         case .startup: L("What starts by itself when you log in.")
         case .history: L("Every cleanup and the space it recovered.")
+        case .monitor: L("Processor, memory, disk and battery, as macOS reports them.")
         }
     }
 }
@@ -218,6 +224,25 @@ extension Refusal {
         case .notAnApplication: L("Not an application")
         case .protectedApplication: L("Part of macOS")
         case .lastCopy: L("Last copy kept")
+        case .changedSinceScan: L("Changed since the scan")
+        }
+    }
+}
+
+extension RestoreError {
+    @MainActor var title: String {
+        switch self {
+        case .noLongerInTrash: L("No longer in the Trash")
+        case .placeTaken: L("Its place is taken")
+        case .notAllowed, .failed: L("Cannot be put back")
+        }
+    }
+
+    @MainActor var message: String {
+        switch self {
+        case .noLongerInTrash: L("This item is no longer in the Trash, so it cannot be put back.")
+        case .placeTaken: L("Something else now sits where this item used to be. Nothing was replaced; the item is still in the Trash.")
+        case .notAllowed, .failed: L("This item could not be put back. It is still in the Trash.")
         }
     }
 }

@@ -1,6 +1,7 @@
 import AppKit
 import CleanCore
 import Observation
+import UniformTypeIdentifiers
 
 /// The app's state: which Mac (real or sample) it is looking at, what each tool found, and the cleanup in progress.
 @MainActor @Observable
@@ -287,6 +288,7 @@ final class AppModel {
         case .leftovers: scanLeftovers()
         case .startup: refreshStartupItems()
         case .history: history = historyStore.load()
+        case .monitor: monitor.sample()
         }
     }
 
@@ -308,7 +310,7 @@ final class AppModel {
                                        groups: duplicateGroups.map { $0.files.map(\.url) })
         case .leftovers: requestClean(leftovers.selectedItems, module: .leftovers)
         case .uninstaller: requestUninstall()
-        case .diskMap, .startup, .history: break
+        case .diskMap, .startup, .history, .monitor: break
         }
     }
 
@@ -489,6 +491,54 @@ final class AppModel {
         let list = exclusions
         for store in [junk, developer, large, duplicates, leftovers, appFiles] {
             store.remove { list.protects($0.url) }
+        }
+    }
+
+    // MARK: Putting back and exporting
+
+    /// Taking things out of the Trash needs the same access as looking into it.
+    var canRestore: Bool { isDemo || hasFullDiskAccess }
+
+    func restoreProblem(_ item: TrashedItem) -> RestoreError? {
+        Restorer(root: root).problem(with: item)
+    }
+
+    /// Moves items from the Trash back to where they were. Nothing that exists is ever replaced.
+    func restore(_ items: [TrashedItem], from entry: HistoryEntry) {
+        let restorer = Restorer(root: root)
+        var entry = entry
+        var failures: [RestoreError] = []
+        for item in items {
+            do {
+                try restorer.restore(item)
+                entry.markRestored(item)
+            } catch {
+                failures.append(error as? RestoreError ?? .failed)
+            }
+        }
+        if failures.count < items.count {
+            if let entries = try? historyStore.replace(entry) { history = entries }
+            scanTrash()
+            monitor.readDisk()
+            Haptics.success()
+        }
+        if failures.count == 1, let failure = failures.first {
+            notice = failure.message
+        } else if failures.count > 1 {
+            notice = L("%lld items could not be put back. They are still in the Trash, unless it was emptied.", failures.count)
+        }
+    }
+
+    func exportHistory(_ format: HistoryExport.Format, includePaths: Bool) {
+        let panel = NSSavePanel()
+        panel.nameFieldStringValue = "MacDeepClean-history.\(format.rawValue)"
+        panel.allowedContentTypes = [format == .csv ? .commaSeparatedText : .json]
+        panel.canCreateDirectories = true
+        guard panel.runModal() == .OK, let url = panel.url else { return }
+        do {
+            try HistoryExport.data(history, format: format, includePaths: includePaths).write(to: url, options: .atomic)
+        } catch {
+            notice = L("The history could not be saved there.")
         }
     }
 

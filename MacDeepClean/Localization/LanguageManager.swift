@@ -120,6 +120,18 @@ enum Fmt {
         return date.formatted(style)
     }
 
+    /// "3 days, 4 hours": how long something has been going on.
+    static func duration(since date: Date) -> String {
+        let formatter = DateComponentsFormatter()
+        var calendar = Calendar.current
+        calendar.locale = locale
+        formatter.calendar = calendar
+        formatter.unitsStyle = .full
+        formatter.maximumUnitCount = 2
+        formatter.allowedUnits = [.day, .hour, .minute]
+        return formatter.string(from: max(60, Date().timeIntervalSince(date))) ?? "—"
+    }
+
     static func percent(_ fraction: Double) -> String {
         fraction.formatted(.percent.precision(.fractionLength(0)).locale(locale))
     }
