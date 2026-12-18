@@ -26,11 +26,14 @@
 - ✅ Disk map: an interactive ring chart of what takes up space, folder by folder, with a plain list as an alternative
 - ✅ Trash: see how much it holds, on the Mac and on external drives, and empty it
 - ✅ Everything goes to the Trash first, so a cleanup can be undone; only Empty Trash is permanent
+- ✅ Put Back: the history remembers what each cleanup moved and returns it to where it was, without ever replacing a file
 - ✅ You see the exact list and the total before anything is removed, and personal files are never selected for you
 - ✅ Protected locations that the app never touches, plus your own exclusion list
+- ✅ A personal file or duplicate edited after the scan is left where it is
 - ✅ Live disk, memory and CPU readings on the dashboard
+- ✅ System Monitor: processor and memory charts, disk, battery and uptime as macOS reports them, with no memory "boosters"
 - ✅ Menu bar companion: free space at a glance and a quick scan without opening the window
-- ✅ History of every cleanup, with the space recovered over time
+- ✅ History of every cleanup, with the space recovered over time, and export to CSV or JSON, without file names unless you include them
 - ✅ Optional reminders, and a warning when the disk is nearly full
 - ✅ Guided setup for Full Disk Access, and a demo mode with sample files, clearly labelled
 - ✅ A short opening presentation, then straight into the app
@@ -76,7 +79,7 @@ On first launch, the setup guide explains what the app does and asks for **Full 
 
 Press **Scan** on the home screen to check every safe category. When it finishes, each category shows what it found; **Review details** opens the full list, where you can untick anything, preview a file or show it in Finder. **Clean** moves the selection to the Trash and shows the space recovered.
 
-The sidebar opens each tool on its own: **System Junk**, **Developer**, **Large & Old Files**, **Duplicates**, **Uninstaller**, **Leftovers**, **Startup Items**, **Disk Map**, **Trash** and **History**. Drag an app onto the window to open it in the Uninstaller. The menu bar icon shows free space and starts a quick scan.
+The sidebar opens each tool on its own: **System Junk**, **Developer**, **Large & Old Files**, **Duplicates**, **Uninstaller**, **Leftovers**, **Startup Items**, **Disk Map**, **Trash**, **History** and **System Monitor**. In **History**, open a cleanup to see what it moved and press **Put Back** to return an item to its place while it is still in the Trash. Drag an app onto the window to open it in the Uninstaller. The menu bar icon shows free space and starts a quick scan.
 
 **Settings** is where you choose Português (PT-PT) or English, Dark, Light or System appearance, what Smart Scan includes, your exclusions, reminders, launch at login, and open the [privacy policy](PRIVACY.md): the app collects no data.
 
@@ -88,7 +91,7 @@ Run the engine checks:
 ./scripts/test.sh
 ```
 
-They run on temporary folders, never on your home folder, and cover the deletion guard and every protected location, each scanner, size accounting, duplicate grouping, the uninstaller and leftovers matching, startup items, exclusions, cancelling a scan, the history, and that every user-facing string exists in both languages.
+They run on temporary folders, never on your home folder, and cover the deletion guard and every protected location, each scanner, size accounting, duplicate grouping, the uninstaller and leftovers matching, startup items, exclusions, cancelling a scan, the history, putting items back, the export, and that every user-facing string exists in both languages.
 
 Run the Xcode unit and UI tests:
 
@@ -105,6 +108,8 @@ Build the app:
 xcodebuild -project MacDeepClean.xcodeproj -scheme MacDeepClean \
   -destination 'platform=macOS' CODE_SIGNING_ALLOWED=NO build
 ```
+
+`./scripts/build-app.sh` builds the Release app into `build/MacDeepClean.app`, signed to run on your own Mac. Sharing it with other Macs needs a Developer ID signature and notarization, which this repository does not set up.
 
 The screenshots above come from the app itself, in demo mode: `./scripts/screenshots.sh` builds it and takes them again.
 

@@ -5,7 +5,8 @@ MacDeepClean does not collect any data.
 - **No accounts.** There is nothing to sign up for or sign in to.
 - **No ads and no analytics.** The app contains no advertising, tracking or usage statistics of any kind.
 - **No network connections.** The app never connects to the internet. The only links it opens are the ones you click (the website, the GitHub page and this policy), and they open in your browser.
-- **Everything stays on your Mac.** File names, sizes and locations are read to show you what takes up space and are never sent anywhere. The cleanup history and your settings are stored on your Mac only, in `~/Library/Application Support/MacDeepClean/` and in the app's preferences. You can erase both in Settings › Privacy.
+- **Everything stays on your Mac.** File names, sizes and locations are read to show you what takes up space and are never sent anywhere. The cleanup history, which includes the names and locations of the items each cleanup moved to the Trash so they can be put back, and your settings are stored on your Mac only, in `~/Library/Application Support/MacDeepClean/` and in the app's preferences. You can erase both in Settings › Privacy.
+- **Export is yours to start.** The history is written to a file only when you choose Export, to the place you pick, and without file names unless you include them.
 
 ## Full Disk Access
 
