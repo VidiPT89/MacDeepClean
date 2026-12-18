@@ -241,13 +241,22 @@ struct SidebarView: View {
                         .font(Tokens.Typography.caption).foregroundStyle(Tokens.Palette.textSecondary).monospacedDigit()
                 }
                 Spacer()
-                Button { openSettings() } label: { Image(systemName: "gearshape.fill") }
-                    .buttonStyle(.plain)
-                    .foregroundStyle(Tokens.Palette.textSecondary)
-                    .help(L("Settings"))
-                    .accessibilityLabel(L("Settings"))
-                    .accessibilityIdentifier("openSettings")
             }
+            // Language, appearance and every other preference live in Settings, so the way in is spelled out.
+            Button { openSettings() } label: {
+                HStack(spacing: Tokens.Spacing.s) {
+                    IconBadge(symbol: "gearshape.fill", color: Tokens.Palette.textSecondary)
+                    Text(L("Settings")).font(Tokens.Typography.body).lineLimit(1)
+                    Spacer(minLength: Tokens.Spacing.xs)
+                    Text("⌘,").font(Tokens.Typography.caption).foregroundStyle(Tokens.Palette.textSecondary)
+                        .accessibilityHidden(true)
+                }
+                .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .help(L("Language, appearance and other settings"))
+            .accessibilityLabel(L("Settings"))
+            .accessibilityIdentifier("openSettings")
         }
         .padding(Tokens.Spacing.m)
         .accessibilityElement(children: .contain)

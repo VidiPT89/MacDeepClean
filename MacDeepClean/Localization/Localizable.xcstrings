@@ -2619,6 +2619,23 @@
         }
       }
     },
+    "Language, appearance and other settings" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Language, appearance and other settings"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Idioma, aparência e outras definições"
+          }
+        }
+      }
+    },
     "Large & Old Files" : {
       "extractionState" : "manual",
       "localizations" : {
