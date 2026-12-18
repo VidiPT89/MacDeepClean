@@ -11,6 +11,14 @@ public struct CleanOutcome: Sendable {
 
     public let item: CleanItem
     public let result: Result
+    /// Where the item now sits in the Trash, when it was moved there.
+    public let trashedURL: URL?
+
+    public init(item: CleanItem, result: Result, trashedURL: URL? = nil) {
+        self.item = item
+        self.result = result
+        self.trashedURL = trashedURL
+    }
 }
 
 public struct CleanReport: Sendable {
@@ -74,12 +82,15 @@ public struct Cleaner: Sendable {
             if spared.contains(path) {
                 deletionGuard.log.record(path, category: item.category, reason: .lastCopy)
                 outcomes.append(CleanOutcome(item: item, result: .refused(.lastCopy)))
+            } else if Self.changedSinceScan(item) {
+                deletionGuard.log.record(path, category: item.category, reason: .changedSinceScan)
+                outcomes.append(CleanOutcome(item: item, result: .refused(.changedSinceScan)))
             } else if case .refused(let reason) = deletionGuard.evaluate(item.url, category: item.category, scope: scope) {
                 outcomes.append(CleanOutcome(item: item, result: .refused(reason)))
             } else {
                 do {
-                    try root.moveToTrash(item.url)
-                    outcomes.append(CleanOutcome(item: item, result: .removed))
+                    let trashed = try root.moveToTrash(item.url)
+                    outcomes.append(CleanOutcome(item: item, result: .removed, trashedURL: trashed))
                 } catch {
                     outcomes.append(CleanOutcome(item: item, result: .failed(error.localizedDescription)))
                 }
@@ -88,6 +99,15 @@ public struct Cleaner: Sendable {
             await Task.yield()
         }
         return CleanReport(outcomes: outcomes)
+    }
+
+    /// A personal file that was edited after the scan is not the file the user reviewed, and a
+    /// duplicate that was edited is no longer a copy. Either way it stays where it is.
+    static func changedSinceScan(_ item: CleanItem) -> Bool {
+        guard item.category == .largeFiles || item.category == .duplicates, let scanned = item.modified,
+              let current = try? item.url.resourceValues(forKeys: [.contentModificationDateKey]).contentModificationDate
+        else { return false }
+        return abs(current.timeIntervalSince(scanned)) > 1
     }
 }
 

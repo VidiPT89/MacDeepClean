@@ -10,6 +10,7 @@ public enum Refusal: String, Error, Sendable, Codable, CaseIterable {
     case notAnApplication
     case protectedApplication
     case lastCopy
+    case changedSinceScan
 }
 
 public enum GuardVerdict: Equatable, Sendable {

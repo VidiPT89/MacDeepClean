@@ -19,18 +19,45 @@ public struct HistoryEntry: Codable, Sendable, Identifiable, Hashable {
     public var bytesFreed: Int64
     public var itemCount: Int
     public var categories: [CategoryTotal]
+    /// What went to the Trash and where it came from, so it can be put back. Absent in older entries.
+    public var items: [TrashedItem]?
 
-    public init(id: UUID = UUID(), date: Date = Date(), bytesFreed: Int64, itemCount: Int, categories: [CategoryTotal]) {
+    /// The largest items of a cleanup are remembered; beyond this the file would only grow.
+    public static let rememberedItems = 500
+
+    public init(id: UUID = UUID(), date: Date = Date(), bytesFreed: Int64, itemCount: Int, categories: [CategoryTotal],
+                items: [TrashedItem]? = nil) {
         self.id = id
         self.date = date
         self.bytesFreed = bytesFreed
         self.itemCount = itemCount
         self.categories = categories
+        self.items = items
     }
 
     public init(report: CleanReport, date: Date = Date()) {
+        let trashed = report.outcomes.compactMap { outcome -> TrashedItem? in
+            guard outcome.result == .removed, let url = outcome.trashedURL else { return nil }
+            return TrashedItem(originalPath: outcome.item.url.path, trashedPath: url.path, size: outcome.item.size,
+                               category: outcome.item.category)
+        }
+        .sorted { $0.size > $1.size }
         self.init(date: date, bytesFreed: report.bytesFreed, itemCount: report.removedCount,
-                  categories: report.totalsByCategory)
+                  categories: report.totalsByCategory,
+                  items: trashed.isEmpty ? nil : Array(trashed.prefix(Self.rememberedItems)))
+    }
+
+    /// Takes an item that was put back out of the entry, so the totals only count what is still gone.
+    public mutating func markRestored(_ item: TrashedItem) {
+        guard let index = items?.firstIndex(of: item) else { return }
+        items?.remove(at: index)
+        bytesFreed = max(0, bytesFreed - item.size)
+        itemCount = max(0, itemCount - 1)
+        if let total = categories.firstIndex(where: { $0.category == item.category }) {
+            categories[total].bytes = max(0, categories[total].bytes - item.size)
+            categories[total].items = max(0, categories[total].items - 1)
+            if categories[total].items == 0 { categories.remove(at: total) }
+        }
     }
 }
 
@@ -92,6 +119,16 @@ public struct HistoryStore: Sendable {
     public func append(_ entry: HistoryEntry) throws -> [HistoryEntry] {
         var entries = load()
         entries.insert(entry, at: 0)
+        try save(entries)
+        return entries
+    }
+
+    /// Saves a changed entry. An entry with nothing left in it is dropped.
+    @discardableResult
+    public func replace(_ entry: HistoryEntry) throws -> [HistoryEntry] {
+        var entries = load()
+        guard let index = entries.firstIndex(where: { $0.id == entry.id }) else { return entries }
+        if entry.itemCount > 0 { entries[index] = entry } else { entries.remove(at: index) }
         try save(entries)
         return entries
     }
