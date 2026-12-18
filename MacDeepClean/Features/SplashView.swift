@@ -166,7 +166,7 @@ struct SplashView: View {
                 creditsShown = 3
             }
             try? await Task.sleep(for: .seconds(Tokens.Motion.reducedSplash))
-            finish()
+            if !AppEnvironment.holdsSplash { finish() }
             return
         }
         try? await Task.sleep(for: .milliseconds(520))
@@ -183,7 +183,7 @@ struct SplashView: View {
         }
         let elapsed = Date().timeIntervalSince(start)
         try? await Task.sleep(for: .seconds(max(0.2, Tokens.Motion.splash - elapsed)))
-        finish()
+        if !AppEnvironment.holdsSplash { finish() }
     }
 
     private func finish() {

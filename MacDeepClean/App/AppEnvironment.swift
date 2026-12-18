@@ -14,6 +14,8 @@ enum AppEnvironment {
     static let startsInDemo = isTesting || arguments.contains("-demo")
     /// The UI test of the opening presentation asks for it explicitly.
     static let forcesSplash = arguments.contains("-showSplash")
+    /// Keeps the presentation on screen until it is dismissed by hand, so a test has time to read it.
+    static let holdsSplash = arguments.contains("-holdSplash")
     static let skipsOnboarding = isTesting || arguments.contains("-skipOnboarding")
 
     static let forcedLanguage = value(after: "-language")
