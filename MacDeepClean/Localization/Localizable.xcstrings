@@ -2279,6 +2279,23 @@
         }
       }
     },
+    "Large Files" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Large Files"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ficheiros Grandes"
+          }
+        }
+      }
+    },
     "Large files" : {
       "extractionState" : "manual",
       "localizations" : {

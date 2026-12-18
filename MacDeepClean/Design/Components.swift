@@ -299,7 +299,7 @@ struct SearchField: View {
         .padding(.vertical, Tokens.Spacing.xs + Tokens.Spacing.xxs)
         .background { Capsule().fill(Tokens.Palette.surfaceSunken) }
         .overlay { Capsule().strokeBorder(Tokens.Palette.stroke, lineWidth: Tokens.Size.hairline) }
-        .frame(maxWidth: 220)
+        .frame(maxWidth: Tokens.Size.searchField)
     }
 }
 
@@ -391,8 +391,8 @@ struct ScanningPanel: View {
         VStack(spacing: Tokens.Spacing.l) {
             ZStack {
                 RingProgress(fraction: progress.fraction ?? 0.04, color: accent)
-                    .frame(width: 120, height: 120)
-                if progress.fraction == nil { SpinnerArc(color: accent).frame(width: 120, height: 120) }
+                    .frame(width: Tokens.Size.scanRing, height: Tokens.Size.scanRing)
+                if progress.fraction == nil { SpinnerArc(color: accent).frame(width: Tokens.Size.scanRing, height: Tokens.Size.scanRing) }
                 VStack(spacing: Tokens.Spacing.xxs) {
                     ByteCounter(value: progress.bytesFound, font: Tokens.Typography.number)
                     Text(Fmt.items(progress.itemsFound)).font(Tokens.Typography.caption)
@@ -405,7 +405,7 @@ struct ScanningPanel: View {
                 .foregroundStyle(Tokens.Palette.textTertiary)
                 .lineLimit(1)
                 .truncationMode(.middle)
-                .frame(maxWidth: 520)
+                .frame(maxWidth: Tokens.Size.wideText)
             Button(L("Stop"), action: onStop)
                 .buttonStyle(SecondaryButtonStyle())
                 .keyboardShortcut(.cancelAction)

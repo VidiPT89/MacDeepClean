@@ -108,7 +108,7 @@ struct CleanResultOverlay: View {
                 }
             }
             .padding(Tokens.Spacing.xxl)
-            .frame(maxWidth: 560)
+            .frame(maxWidth: Tokens.Size.wideText)
         }
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("cleanOverlay")
@@ -153,7 +153,7 @@ struct CleanResultOverlay: View {
                         }
                     }
                 }
-                .frame(maxHeight: 110)
+                .frame(maxHeight: Tokens.Size.noteHeight)
             } label: {
                 Label(report.notRemovedCount == 1 ? L("1 item was left where it was") : L("%lld items were left where they were", report.notRemovedCount),
                       systemImage: "shield.lefthalf.filled")
@@ -212,10 +212,10 @@ private struct DiskBeforeAfter: View {
     private func bar(_ label: String, used: Int64, fraction: Double, color: Color) -> some View {
         HStack(spacing: Tokens.Spacing.m) {
             Text(label).font(Tokens.Typography.caption).foregroundStyle(Tokens.Palette.textSecondary)
-                .frame(width: 150, alignment: .leading)
+                .frame(width: Tokens.Size.columnLabel, alignment: .leading)
             SizeBar(fraction: fraction, color: color)
             Text(L("%@ used", Fmt.bytes(used))).font(Tokens.Typography.caption).monospacedDigit()
-                .frame(width: 110, alignment: .trailing)
+                .frame(width: Tokens.Size.columnTotal, alignment: .trailing)
         }
         .accessibilityElement(children: .combine)
     }

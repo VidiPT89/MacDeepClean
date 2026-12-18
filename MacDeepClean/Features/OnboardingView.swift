@@ -48,7 +48,7 @@ struct OnboardingView: View {
                 }
             }
             .padding(Tokens.Spacing.xxl)
-            .frame(maxWidth: 680, maxHeight: 560)
+            .frame(maxWidth: Tokens.Size.onboarding.width, maxHeight: Tokens.Size.onboarding.height)
             .card(padding: 0)
             .padding(Tokens.Spacing.xl)
         }
@@ -146,7 +146,7 @@ struct OnboardingView: View {
                 .fixedSize(horizontal: false, vertical: true)
             Spacer(minLength: 0)
         }
-        .frame(maxWidth: 480)
+        .frame(maxWidth: Tokens.Size.text)
         .accessibilityElement(children: .combine)
     }
 }
@@ -164,14 +164,14 @@ private struct AccessIllustration: View {
             Spacer()
             Capsule()
                 .fill(on || granted ? Tokens.Palette.safe : Tokens.Palette.strokeStrong)
-                .frame(width: 42, height: 24)
+                .frame(width: Tokens.Size.switchTrack.width, height: Tokens.Size.switchTrack.height)
                 .overlay(alignment: on || granted ? .trailing : .leading) {
-                    Circle().fill(.white).padding(2).shadow(color: Tokens.Shadow.cardColor, radius: 2, y: 1)
+                    Circle().fill(.white).padding(Tokens.Spacing.xxs).shadow(color: Tokens.Shadow.cardColor, radius: Tokens.Spacing.xxs, y: Tokens.Size.hairline)
                 }
                 .overlay {
                     if !granted, !reduceMotion {
                         Image(systemName: "cursorarrow")
-                            .font(.system(size: 18))
+                            .font(Tokens.Typography.heading)
                             .foregroundStyle(Tokens.Palette.textPrimary)
                             .offset(x: on ? 12 : 34, y: on ? 12 : 30)
                             .opacity(on ? 1 : 0.6)
@@ -179,7 +179,7 @@ private struct AccessIllustration: View {
                 }
         }
         .padding(Tokens.Spacing.m)
-        .frame(width: 320)
+        .frame(width: Tokens.Size.panel)
         .background { RoundedRectangle(cornerRadius: Tokens.Radius.medium, style: .continuous).fill(Tokens.Palette.surfaceSunken) }
         .overlay { RoundedRectangle(cornerRadius: Tokens.Radius.medium, style: .continuous).strokeBorder(Tokens.Palette.stroke) }
         .task {

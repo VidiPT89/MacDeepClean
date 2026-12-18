@@ -203,7 +203,7 @@ struct DiskMapView: View {
             ZStack {
                 SunburstCanvas(slices: slices, highlighted: highlighted ?? selected?.id, grow: grow)
                 VStack(spacing: Tokens.Spacing.xxs) {
-                    Text(focus?.isRemainder == true ? L("Smaller items") : (focus?.name ?? current.name))
+                    Text(focus?.isRemainder == true ? L("Smaller items") : (focus?.name ?? (store.path.count > 1 ? current.name : L("Home"))))
                         .font(Tokens.Typography.captionStrong).lineLimit(1).truncationMode(.middle)
                     Text(Fmt.bytes(focus?.size ?? current.size)).font(Tokens.Typography.number).monospacedDigit()
                         .contentTransition(.numericText())
@@ -319,7 +319,7 @@ struct DiskMapView: View {
                 SizeBar(fraction: current.size > 0 ? Double(child.size) / Double(current.size) : 0, color: color)
             }
             Text(Fmt.bytes(child.size)).font(Tokens.Typography.caption).monospacedDigit()
-                .frame(width: 76, alignment: .trailing)
+                .frame(width: Tokens.Size.columnValue, alignment: .trailing)
             if child.isDirectory, !child.isRemainder, !child.isPackage {
                 Button { open(child) } label: { Image(systemName: "chevron.right") }
                     .buttonStyle(.plain)

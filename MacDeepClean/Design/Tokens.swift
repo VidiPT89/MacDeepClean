@@ -93,6 +93,26 @@ enum Tokens {
         static let sidePanel: CGFloat = 300
         static let gauge: CGFloat = 44
         static let detailMinHeight: CGFloat = 560
+        // Columns of the lists.
+        static let columnValue: CGFloat = 76
+        static let columnSize: CGFloat = 84
+        static let columnDate: CGFloat = 92
+        static let columnTotal: CGFloat = 110
+        static let columnLabel: CGFloat = 150
+        static let columnName: CGFloat = 190
+        // Widths that keep running text comfortable to read.
+        static let text: CGFloat = 440
+        static let wideText: CGFloat = 580
+        static let searchField: CGFloat = 220
+        static let panel: CGFloat = 320
+        static let noteHeight: CGFloat = 110
+        static let chartHeight: CGFloat = 190
+        static let onboarding = CGSize(width: 680, height: 560)
+        static let switchTrack = CGSize(width: 42, height: 24)
+        static let scanRing: CGFloat = 120
+        static let resultRing: CGFloat = 132
+        static let illustrationIcon: CGFloat = 64
+        static let illustration = CGSize(width: 180, height: 150)
         static let copyCell: CGFloat = 210
         static let diskGauge: CGFloat = 60
     }
@@ -142,6 +162,7 @@ enum Tokens {
         static let captionStrong = Font.system(size: 11, weight: .semibold)
         static let badge = Font.system(size: 10, weight: .bold)
         static let mono = Font.system(size: 11, design: .monospaced)
+        static let symbolLarge = Font.system(size: 44, weight: .semibold)
         static let splashName = Font.system(size: 40, weight: .bold)
         static let splashCredit = Font.system(size: 14, weight: .medium)
         static let splashLink = Font.system(size: 12, weight: .regular, design: .monospaced)

@@ -130,10 +130,10 @@ struct MenuBarPanel: View {
         HStack(spacing: Tokens.Spacing.s) {
             Image(systemName: symbol).foregroundStyle(color).frame(width: Tokens.Size.checkbox)
             Text(title).font(Tokens.Typography.caption).foregroundStyle(Tokens.Palette.textSecondary)
-                .frame(width: 84, alignment: .leading)
+                .frame(width: Tokens.Size.columnSize, alignment: .leading)
             SizeBar(fraction: fraction, color: color)
             Text(value).font(Tokens.Typography.captionStrong).monospacedDigit()
-                .frame(width: 76, alignment: .trailing)
+                .frame(width: Tokens.Size.columnValue, alignment: .trailing)
                 .contentTransition(.numericText())
         }
         .accessibilityElement(children: .ignore)

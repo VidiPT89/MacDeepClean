@@ -193,25 +193,25 @@ struct SweepAnimation: View {
             }
 
             RingProgress(fraction: finished ? 1 : fraction, color: finished ? Tokens.Palette.safe : accent)
-                .frame(width: 132, height: 132)
+                .frame(width: Tokens.Size.resultRing, height: Tokens.Size.resultRing)
 
             if finished {
                 HandDrawnCheck()
                     .trim(from: 0, to: checkProgress)
                     .stroke(Tokens.Palette.safe, style: StrokeStyle(lineWidth: 9, lineCap: .round, lineJoin: .round))
-                    .frame(width: 64, height: 56)
+                    .frame(width: Tokens.Size.illustrationIcon, height: Tokens.Size.illustrationIcon - Tokens.Spacing.s)
                     .onAppear {
                         withAnimation(reduceMotion ? Tokens.Motion.fade : .easeOut(duration: Tokens.Motion.slow)) { checkProgress = 1 }
                     }
                 if !reduceMotion { ConfettiBurst(accent: accent) }
             } else {
                 Image(systemName: isPermanent ? "trash.slash.fill" : "trash.fill")
-                    .font(.system(size: 44, weight: .semibold))
+                    .font(Tokens.Typography.symbolLarge)
                     .foregroundStyle(accent)
                     .symbolEffect(.pulse, isActive: !reduceMotion)
             }
         }
-        .frame(width: 320, height: 240)
+        .frame(width: Tokens.Size.panel, height: Tokens.Size.panel * 0.75)
         .animation(Tokens.Motion.adaptive(Tokens.Motion.spring, reduceMotion: reduceMotion), value: finished)
         .accessibilityHidden(true)
     }
@@ -314,11 +314,11 @@ struct FloatingIllustration: View {
                                        style: StrokeStyle(lineWidth: 1.4, lineCap: .round))
                     }
                 }
-                IconBadge(symbol: symbol, color: accent, size: 64)
+                IconBadge(symbol: symbol, color: accent, size: Tokens.Size.illustrationIcon)
                     .offset(y: sin(time * 1.3) * 4)
             }
         }
-        .frame(width: 180, height: 150)
+        .frame(width: Tokens.Size.illustration.width, height: Tokens.Size.illustration.height)
         .accessibilityHidden(true)
     }
 }
@@ -339,7 +339,7 @@ struct EmptyState: View {
                 .font(Tokens.Typography.body)
                 .foregroundStyle(Tokens.Palette.textSecondary)
                 .multilineTextAlignment(.center)
-                .frame(maxWidth: 420)
+                .frame(maxWidth: Tokens.Size.text)
             if let actionTitle, let action {
                 Button(actionTitle, action: action)
                     .buttonStyle(PrimaryButtonStyle(tint: accent))

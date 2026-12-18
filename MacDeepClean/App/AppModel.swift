@@ -253,7 +253,11 @@ final class AppModel {
         smartPhase = (junk.hasResults || developer.hasResults) ? .done : .idle
     }
 
-    var smartFraction: Double { (junk.fraction + developer.fraction + trash.fraction) / 3 }
+    /// Never shows a full circle while something is still being measured.
+    var smartFraction: Double {
+        let fraction = (junk.fraction + developer.fraction + trash.fraction) / 3
+        return smartPhase == .scanning ? min(fraction, 0.99) : fraction
+    }
     var smartBytesFound: Int64 { junk.progress.bytesFound + developer.progress.bytesFound }
     var smartItems: [CleanItem] { junk.items + developer.items }
     var smartSelected: [CleanItem] { junk.selectedItems + developer.selectedItems }

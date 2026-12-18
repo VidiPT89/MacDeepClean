@@ -50,7 +50,7 @@ struct SmartScanView: View {
                 .font(Tokens.Typography.body)
                 .foregroundStyle(Tokens.Palette.textSecondary)
                 .multilineTextAlignment(.center)
-                .frame(maxWidth: 440)
+                .frame(maxWidth: Tokens.Size.text)
             HealthList()
         }
         .transition(.opacity.combined(with: .scale(scale: 0.96)))
@@ -78,11 +78,11 @@ struct SmartScanView: View {
                         .animation(Tokens.Motion.adaptive(Tokens.Motion.bouncy, reduceMotion: reduceMotion), value: finished)
                 }
             }
-            .frame(maxWidth: 620)
+            .frame(maxWidth: Tokens.Size.wideText)
             Text(model.smartCurrentPath.isEmpty ? " " : model.smartCurrentPath)
                 .font(Tokens.Typography.mono).foregroundStyle(Tokens.Palette.textTertiary)
                 .lineLimit(1).truncationMode(.middle)
-                .frame(maxWidth: 560)
+                .frame(maxWidth: Tokens.Size.wideText)
             Button(L("Stop")) { model.stopSmartScan() }
                 .buttonStyle(SecondaryButtonStyle())
                 .accessibilityIdentifier("stopButton")
@@ -105,7 +105,7 @@ struct SmartScanView: View {
             if found.isEmpty {
                 EmptyState(symbol: "checkmark.seal.fill", accent: Tokens.Palette.safe, title: L("Your Mac is clean"),
                            message: L("The scan found nothing to remove."))
-                    .frame(minHeight: 320)
+                    .frame(minHeight: Tokens.Size.panel)
             } else {
                 VStack(spacing: Tokens.Spacing.xs) {
                     ByteCounter(value: model.recoverableBytes, font: Tokens.Typography.hero)
@@ -375,7 +375,7 @@ struct HealthList: View {
                 .accessibilityElement(children: .combine)
             }
         }
-        .frame(maxWidth: 440, alignment: .leading)
+        .frame(maxWidth: Tokens.Size.text, alignment: .leading)
         .card(padding: Tokens.Spacing.m)
         .accessibilityIdentifier("healthList")
     }

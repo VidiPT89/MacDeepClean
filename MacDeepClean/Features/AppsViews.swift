@@ -292,7 +292,7 @@ struct HistoryView: View {
                     }
                 }
             }
-            .frame(height: 190)
+            .frame(height: Tokens.Size.chartHeight)
             .animation(Tokens.Motion.spring, value: appeared)
         }
         .card()
@@ -316,7 +316,7 @@ struct HistoryView: View {
                             Text(Fmt.items(entry.itemCount)).font(Tokens.Typography.caption)
                                 .foregroundStyle(Tokens.Palette.textSecondary).monospacedDigit()
                             Text(Fmt.bytes(entry.bytesFreed)).font(Tokens.Typography.smallNumber).monospacedDigit()
-                                .frame(width: 90, alignment: .trailing)
+                                .frame(width: Tokens.Size.columnDate, alignment: .trailing)
                             Image(systemName: "chevron.right").font(Tokens.Typography.caption)
                                 .rotationEffect(.degrees(isOpen ? 90 : 0))
                                 .foregroundStyle(Tokens.Palette.textTertiary)
@@ -333,10 +333,10 @@ struct HistoryView: View {
                         ForEach(entry.categories, id: \.category) { total in
                             HStack(spacing: Tokens.Spacing.m) {
                                 Text(total.category.title).font(Tokens.Typography.caption)
-                                    .frame(width: 190, alignment: .leading)
+                                    .frame(width: Tokens.Size.columnName, alignment: .leading)
                                 SizeBar(fraction: Double(total.bytes) / Double(max(1, largest)), color: total.category.accent)
                                 Text(Fmt.bytes(total.bytes)).font(Tokens.Typography.caption).monospacedDigit()
-                                    .frame(width: 90, alignment: .trailing)
+                                    .frame(width: Tokens.Size.columnDate, alignment: .trailing)
                             }
                             .padding(.leading, Tokens.Spacing.xl)
                             .accessibilityElement(children: .combine)

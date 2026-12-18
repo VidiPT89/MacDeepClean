@@ -6,7 +6,7 @@ import SwiftUI
 extension AppModule {
     /// The name in the sidebar, where there is less room.
     @MainActor var shortTitle: String {
-        self == .largeFiles ? L("Large files") : title
+        self == .largeFiles ? L("Large Files") : title
     }
 
     @MainActor var title: String {

@@ -237,11 +237,11 @@ struct ItemListView: View {
             Text(Fmt.date(item.modified))
                 .font(Tokens.Typography.caption).monospacedDigit()
                 .foregroundStyle(Tokens.Palette.textTertiary)
-                .frame(width: 92, alignment: .trailing)
+                .frame(width: Tokens.Size.columnDate, alignment: .trailing)
             Text(Fmt.bytes(item.size))
                 .font(Tokens.Typography.smallNumber).monospacedDigit()
                 .foregroundStyle(Tokens.Palette.textPrimary)
-                .frame(width: 84, alignment: .trailing)
+                .frame(width: Tokens.Size.columnSize, alignment: .trailing)
         }
         .padding(.vertical, Tokens.Spacing.xs)
         .contentShape(Rectangle())
