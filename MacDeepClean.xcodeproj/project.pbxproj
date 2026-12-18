@@ -7,35 +7,66 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		04B1B62C204B2AB3D5EE5F52 /* SmartScanView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E86D290327ABC78A02A393B9 /* SmartScanView.swift */; };
+		06446A3C6A5632658AC710D7 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9A7926A6EB8C3317C0402B6A /* SettingsView.swift */; };
 		0C32C96E8127278092843595 /* ItemListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 36FD76F01B18ABD60DD876EA /* ItemListView.swift */; };
 		14CFBE6147820343ADFC4C78 /* MacDeepCleanApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = EFA520084F8C9EFF73AFB859 /* MacDeepCleanApp.swift */; };
 		1506709260A2037DCFC0CFD6 /* CleanFlow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5FD4A14A63780E8E52CC7DDB /* CleanFlow.swift */; };
 		1701CE66DEE73A8B750D7563 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = FBF04C345F9720900380B9E3 /* Assets.xcassets */; };
 		19B1429734780445359E5A34 /* AppSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0342090CCD316AB1C16DADD4 /* AppSettings.swift */; };
 		1BC6F0D5395276898949E1B7 /* OnboardingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F3C7163573299ABD688EB3E8 /* OnboardingView.swift */; };
+		238A7661960778E16FD3523C /* MonitorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 20D2A9B7808DF8DFF682CC3A /* MonitorView.swift */; };
+		27B2650CF5AD6A4FF94FE1D6 /* ScanStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = F60EC50166BBBD620B8E25D0 /* ScanStore.swift */; };
 		27F944FE8501A6920CEB769A /* AppEnvironment.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3619848B764EF6C9FAB30454 /* AppEnvironment.swift */; };
 		290B8E9DE9C6770592FABC45 /* AppsViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6239044D67DA74BD3B134EDF /* AppsViews.swift */; };
 		29278F141AE0D8C775A32F35 /* Components.swift in Sources */ = {isa = PBXBuildFile; fileRef = DA35A292D51A381BACB3B933 /* Components.swift */; };
+		30545995C407C8F6C5825B53 /* MacDeepCleanApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = EFA520084F8C9EFF73AFB859 /* MacDeepCleanApp.swift */; };
+		313BDC21FA6C1015FF964035 /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 423773F60F933F0B7D3AD02B /* RootView.swift */; };
 		33C05C52045CBAE4F23F3C07 /* SystemMonitor.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB707B40EC349265CDB7C49C /* SystemMonitor.swift */; };
+		38EAAFAFE1737CB969D36AD2 /* SplashView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 335D14B8B981025ADD3CAC47 /* SplashView.swift */; };
+		39017E15DACE210CF28E07B8 /* AppModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6FF55467BAF08FC5D7E359D0 /* AppModel.swift */; };
 		3A22AF55DBA938943212AE5F /* MonitorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 20D2A9B7808DF8DFF682CC3A /* MonitorView.swift */; };
 		4B44EC53C833AE509E59D7AF /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 226FCD9A5661CC28F9376AE4 /* Localizable.xcstrings */; };
+		4CB229254F2AFC68CDBF3A00 /* CleanFlow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5FD4A14A63780E8E52CC7DDB /* CleanFlow.swift */; };
+		4CC8F4300AD4FC9F222347EC /* OnboardingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F3C7163573299ABD688EB3E8 /* OnboardingView.swift */; };
+		50CFBC9D1A039A760CD378F2 /* Effects.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8282FF8B407BDA62D74E9CC0 /* Effects.swift */; };
+		530415F77BF1C34C738A82EB /* Texts.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1248030BF0B2BA677D38ABE3 /* Texts.swift */; };
+		53BE6F12E48FA3B268DA20D2 /* Components.swift in Sources */ = {isa = PBXBuildFile; fileRef = DA35A292D51A381BACB3B933 /* Components.swift */; };
 		5B0CE243DBD33232561FE8FD /* Texts.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1248030BF0B2BA677D38ABE3 /* Texts.swift */; };
 		5DA2B1DED8B9F3CD87CDAB58 /* Tokens.swift in Sources */ = {isa = PBXBuildFile; fileRef = 54EC8E660D2154EB1F01A21F /* Tokens.swift */; };
+		61AA56A90EBBBC400A112278 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = ADBC253A7B0BBFD6F97F625D /* PrivacyInfo.xcprivacy */; };
 		638261D0A39BBFC9E48206F0 /* CleanCore in Frameworks */ = {isa = PBXBuildFile; productRef = F7D85A91E371320CA37E1DEF /* CleanCore */; };
 		66AE08145A504ECBD928052A /* Effects.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8282FF8B407BDA62D74E9CC0 /* Effects.swift */; };
+		6F3921DD035394AA16A02C54 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 226FCD9A5661CC28F9376AE4 /* Localizable.xcstrings */; };
 		7C7D64FEBF09C40DC4B220EF /* SplashView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 335D14B8B981025ADD3CAC47 /* SplashView.swift */; };
+		7CB25B51110FEB344A0B49F2 /* MenuBarPanel.swift in Sources */ = {isa = PBXBuildFile; fileRef = C9C5866A1AC0A63D90C817DC /* MenuBarPanel.swift */; };
+		82963DB1E502BD8D50C10332 /* AppSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0342090CCD316AB1C16DADD4 /* AppSettings.swift */; };
+		8F76FF4454F0D49711E43255 /* AppEnvironment.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3619848B764EF6C9FAB30454 /* AppEnvironment.swift */; };
+		9B1BE86138E775AFBB5E5BC3 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = ADBC253A7B0BBFD6F97F625D /* PrivacyInfo.xcprivacy */; };
+		9BA6882A9DDF47D21FE7FA7C /* FolderAccess.swift in Sources */ = {isa = PBXBuildFile; fileRef = 964F027C76227C9893B06BAF /* FolderAccess.swift */; };
 		9E4E95EFB1FBC36A90861D8C /* ScanStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = F60EC50166BBBD620B8E25D0 /* ScanStore.swift */; };
 		9FC10B9FB8F015F3FA676B57 /* Platform.swift in Sources */ = {isa = PBXBuildFile; fileRef = 87E5ADBE070C9A2339F5A7A4 /* Platform.swift */; };
+		A023992351BFBE4BFC815DED /* DiskMapView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3B9EA6FD3FE4E50C2093084E /* DiskMapView.swift */; };
+		A1D712BAF0EB249B44518981 /* SystemMonitor.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB707B40EC349265CDB7C49C /* SystemMonitor.swift */; };
 		AC11AB924D771FC7304A94A3 /* AppModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6FF55467BAF08FC5D7E359D0 /* AppModel.swift */; };
+		ADF7EE929E364AC9A52FFE54 /* AppsViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6239044D67DA74BD3B134EDF /* AppsViews.swift */; };
 		B1434704A1FB1A0CA7A1C001 /* MacDeepCleanTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E99F3606BA762FD8166BCA50 /* MacDeepCleanTests.swift */; };
 		B2C51AEC0E9B38A3CC14C055 /* SmartScanView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E86D290327ABC78A02A393B9 /* SmartScanView.swift */; };
 		B40DDB9768AB5228FB288A4E /* MenuBarPanel.swift in Sources */ = {isa = PBXBuildFile; fileRef = C9C5866A1AC0A63D90C817DC /* MenuBarPanel.swift */; };
+		B42DE83CE1E73126BC3553F7 /* FolderAccess.swift in Sources */ = {isa = PBXBuildFile; fileRef = 964F027C76227C9893B06BAF /* FolderAccess.swift */; };
 		B4AB52054DABD03E71292113 /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 423773F60F933F0B7D3AD02B /* RootView.swift */; };
+		B5494A6109397526992B7FB6 /* CleanCore in Frameworks */ = {isa = PBXBuildFile; productRef = 1E462A4D6719F0DFE3E27158 /* CleanCore */; };
 		B9BF61D29D88EF4A46755FB0 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9A7926A6EB8C3317C0402B6A /* SettingsView.swift */; };
 		C6E91753125A19FEC1D80377 /* MacDeepCleanUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6BDC0B6E8B7CEA9B8FB48173 /* MacDeepCleanUITests.swift */; };
 		CAE520A873A02E493A675F0C /* DiskMapView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3B9EA6FD3FE4E50C2093084E /* DiskMapView.swift */; };
 		D054A946DE665CB0DB375BEE /* PersonalFilesViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = E98419D3A5629D136F9484B9 /* PersonalFilesViews.swift */; };
+		D06A9FF4AEBDF9E9FAB4ABE4 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = FBF04C345F9720900380B9E3 /* Assets.xcassets */; };
+		D6D61BD28B60DD224924CF53 /* Platform.swift in Sources */ = {isa = PBXBuildFile; fileRef = 87E5ADBE070C9A2339F5A7A4 /* Platform.swift */; };
+		D8443AE0E94102543D3F80A1 /* Tokens.swift in Sources */ = {isa = PBXBuildFile; fileRef = 54EC8E660D2154EB1F01A21F /* Tokens.swift */; };
+		D8FEE63099B3D7C04523B876 /* LanguageManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = B245DD47136F7BF7768C4380 /* LanguageManager.swift */; };
 		E0DF25840707F7463884A7DD /* LanguageManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = B245DD47136F7BF7768C4380 /* LanguageManager.swift */; };
+		F4C672C7285747F30AD78F65 /* PersonalFilesViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = E98419D3A5629D136F9484B9 /* PersonalFilesViews.swift */; };
+		FFAA8AE0834BBA674F3B3EA6 /* ItemListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 36FD76F01B18ABD60DD876EA /* ItemListView.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -75,10 +106,13 @@
 		757141D1E5EC7BCF6A88C5AE /* CleanCore */ = {isa = PBXFileReference; lastKnownFileType = folder; name = CleanCore; path = Packages/CleanCore; sourceTree = SOURCE_ROOT; };
 		8282FF8B407BDA62D74E9CC0 /* Effects.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Effects.swift; sourceTree = "<group>"; };
 		87E5ADBE070C9A2339F5A7A4 /* Platform.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Platform.swift; sourceTree = "<group>"; };
+		964F027C76227C9893B06BAF /* FolderAccess.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FolderAccess.swift; sourceTree = "<group>"; };
 		9A7926A6EB8C3317C0402B6A /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
 		AB2D021B31D95D64707CB447 /* MacDeepCleanUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = MacDeepCleanUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		AB707B40EC349265CDB7C49C /* SystemMonitor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SystemMonitor.swift; sourceTree = "<group>"; };
+		ADBC253A7B0BBFD6F97F625D /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		B245DD47136F7BF7768C4380 /* LanguageManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LanguageManager.swift; sourceTree = "<group>"; };
+		C57050DA0CB87B786B68EAD0 /* MacDeepCleanAppStore.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = MacDeepCleanAppStore.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		C9C5866A1AC0A63D90C817DC /* MenuBarPanel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MenuBarPanel.swift; sourceTree = "<group>"; };
 		DA35A292D51A381BACB3B933 /* Components.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Components.swift; sourceTree = "<group>"; };
 		E86D290327ABC78A02A393B9 /* SmartScanView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SmartScanView.swift; sourceTree = "<group>"; };
@@ -91,6 +125,14 @@
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
+		6C14B46F1DEC1AAA7222247D /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B5494A6109397526992B7FB6 /* CleanCore in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		B2B421A199030F7D5D976114 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
@@ -166,6 +208,7 @@
 			isa = PBXGroup;
 			children = (
 				FBF04C345F9720900380B9E3 /* Assets.xcassets */,
+				ADBC253A7B0BBFD6F97F625D /* PrivacyInfo.xcprivacy */,
 			);
 			path = Resources;
 			sourceTree = "<group>";
@@ -181,6 +224,7 @@
 		5A50069F635A43C8D4E6535A /* Services */ = {
 			isa = PBXGroup;
 			children = (
+				964F027C76227C9893B06BAF /* FolderAccess.swift */,
 				87E5ADBE070C9A2339F5A7A4 /* Platform.swift */,
 				AB707B40EC349265CDB7C49C /* SystemMonitor.swift */,
 			);
@@ -222,6 +266,7 @@
 			isa = PBXGroup;
 			children = (
 				47F348F96BB9E00674686062 /* MacDeepClean.app */,
+				C57050DA0CB87B786B68EAD0 /* MacDeepCleanAppStore.app */,
 				6AE438AF3A131CC84F7EDC77 /* MacDeepCleanTests.xctest */,
 				AB2D021B31D95D64707CB447 /* MacDeepCleanUITests.xctest */,
 			);
@@ -231,6 +276,26 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
+		5D92451E0C1F1FDF34F8C675 /* MacDeepCleanAppStore */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 254CAFB6801E32CFEFD07FB3 /* Build configuration list for PBXNativeTarget "MacDeepCleanAppStore" */;
+			buildPhases = (
+				C09C179FFC4B8D9579FAD6AF /* Sources */,
+				B748471A0A51919153FD4E82 /* Resources */,
+				6C14B46F1DEC1AAA7222247D /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = MacDeepCleanAppStore;
+			packageProductDependencies = (
+				1E462A4D6719F0DFE3E27158 /* CleanCore */,
+			);
+			productName = MacDeepCleanAppStore;
+			productReference = C57050DA0CB87B786B68EAD0 /* MacDeepCleanAppStore.app */;
+			productType = "com.apple.product-type.application";
+		};
 		A4AD4386F5570FACF00EF200 /* MacDeepClean */ = {
 			isa = PBXNativeTarget;
 			buildConfigurationList = 7634B009AAE51FE20FEF38C2 /* Build configuration list for PBXNativeTarget "MacDeepClean" */;
@@ -296,6 +361,10 @@
 				BuildIndependentTargetsInParallel = YES;
 				LastUpgradeCheck = 1430;
 				TargetAttributes = {
+					5D92451E0C1F1FDF34F8C675 = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Automatic;
+					};
 					A4AD4386F5570FACF00EF200 = {
 						DevelopmentTeam = "";
 						ProvisioningStyle = Automatic;
@@ -330,6 +399,7 @@
 			projectRoot = "";
 			targets = (
 				A4AD4386F5570FACF00EF200 /* MacDeepClean */,
+				5D92451E0C1F1FDF34F8C675 /* MacDeepCleanAppStore */,
 				A8F25A199918BBD934D45E1E /* MacDeepCleanTests */,
 				E9F94AA3D11A35C5F812A09F /* MacDeepCleanUITests */,
 			);
@@ -343,6 +413,17 @@
 			files = (
 				1701CE66DEE73A8B750D7563 /* Assets.xcassets in Resources */,
 				4B44EC53C833AE509E59D7AF /* Localizable.xcstrings in Resources */,
+				61AA56A90EBBBC400A112278 /* PrivacyInfo.xcprivacy in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B748471A0A51919153FD4E82 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				D06A9FF4AEBDF9E9FAB4ABE4 /* Assets.xcassets in Resources */,
+				6F3921DD035394AA16A02C54 /* Localizable.xcstrings in Resources */,
+				9B1BE86138E775AFBB5E5BC3 /* PrivacyInfo.xcprivacy in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -377,6 +458,7 @@
 				29278F141AE0D8C775A32F35 /* Components.swift in Sources */,
 				CAE520A873A02E493A675F0C /* DiskMapView.swift in Sources */,
 				66AE08145A504ECBD928052A /* Effects.swift in Sources */,
+				9BA6882A9DDF47D21FE7FA7C /* FolderAccess.swift in Sources */,
 				0C32C96E8127278092843595 /* ItemListView.swift in Sources */,
 				E0DF25840707F7463884A7DD /* LanguageManager.swift in Sources */,
 				14CFBE6147820343ADFC4C78 /* MacDeepCleanApp.swift in Sources */,
@@ -393,6 +475,38 @@
 				33C05C52045CBAE4F23F3C07 /* SystemMonitor.swift in Sources */,
 				5B0CE243DBD33232561FE8FD /* Texts.swift in Sources */,
 				5DA2B1DED8B9F3CD87CDAB58 /* Tokens.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		C09C179FFC4B8D9579FAD6AF /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				8F76FF4454F0D49711E43255 /* AppEnvironment.swift in Sources */,
+				39017E15DACE210CF28E07B8 /* AppModel.swift in Sources */,
+				82963DB1E502BD8D50C10332 /* AppSettings.swift in Sources */,
+				ADF7EE929E364AC9A52FFE54 /* AppsViews.swift in Sources */,
+				4CB229254F2AFC68CDBF3A00 /* CleanFlow.swift in Sources */,
+				53BE6F12E48FA3B268DA20D2 /* Components.swift in Sources */,
+				A023992351BFBE4BFC815DED /* DiskMapView.swift in Sources */,
+				50CFBC9D1A039A760CD378F2 /* Effects.swift in Sources */,
+				B42DE83CE1E73126BC3553F7 /* FolderAccess.swift in Sources */,
+				FFAA8AE0834BBA674F3B3EA6 /* ItemListView.swift in Sources */,
+				D8FEE63099B3D7C04523B876 /* LanguageManager.swift in Sources */,
+				30545995C407C8F6C5825B53 /* MacDeepCleanApp.swift in Sources */,
+				7CB25B51110FEB344A0B49F2 /* MenuBarPanel.swift in Sources */,
+				238A7661960778E16FD3523C /* MonitorView.swift in Sources */,
+				4CC8F4300AD4FC9F222347EC /* OnboardingView.swift in Sources */,
+				F4C672C7285747F30AD78F65 /* PersonalFilesViews.swift in Sources */,
+				D6D61BD28B60DD224924CF53 /* Platform.swift in Sources */,
+				313BDC21FA6C1015FF964035 /* RootView.swift in Sources */,
+				27B2650CF5AD6A4FF94FE1D6 /* ScanStore.swift in Sources */,
+				06446A3C6A5632658AC710D7 /* SettingsView.swift in Sources */,
+				04B1B62C204B2AB3D5EE5F52 /* SmartScanView.swift in Sources */,
+				38EAAFAFE1737CB969D36AD2 /* SplashView.swift in Sources */,
+				A1D712BAF0EB249B44518981 /* SystemMonitor.swift in Sources */,
+				530415F77BF1C34C738A82EB /* Texts.swift in Sources */,
+				D8443AE0E94102543D3F80A1 /* Tokens.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -422,6 +536,30 @@
 				ENABLE_HARDENED_RUNTIME = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_CFBundleDisplayName = MacDeepClean;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "© 2026 David Arsénio Martins";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = dev.ividi.MacDeepClean;
+				PRODUCT_NAME = MacDeepClean;
+				SDKROOT = macosx;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+			};
+			name = Debug;
+		};
+		02151FC6DA48F9F21CBBE62E /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = AppStore/MacDeepClean.entitlements;
+				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = MacDeepClean;
+				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
 				INFOPLIST_KEY_NSHumanReadableCopyright = "© 2026 David Arsénio Martins";
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -655,6 +793,30 @@
 			};
 			name = Debug;
 		};
+		FBC2CC8BD7CCF36C2B6CB506 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = AppStore/MacDeepClean.entitlements;
+				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = MacDeepClean;
+				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "© 2026 David Arsénio Martins";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = dev.ividi.MacDeepClean;
+				PRODUCT_NAME = MacDeepClean;
+				SDKROOT = macosx;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -663,6 +825,15 @@
 			buildConfigurations = (
 				DDFC110F2C7EC8F0AEC29B1D /* Debug */,
 				A25B8A95D490B5ED7A230991 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		254CAFB6801E32CFEFD07FB3 /* Build configuration list for PBXNativeTarget "MacDeepCleanAppStore" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				02151FC6DA48F9F21CBBE62E /* Debug */,
+				FBC2CC8BD7CCF36C2B6CB506 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Debug;
@@ -704,6 +875,10 @@
 /* End XCLocalSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
+		1E462A4D6719F0DFE3E27158 /* CleanCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = CleanCore;
+		};
 		F7D85A91E371320CA37E1DEF /* CleanCore */ = {
 			isa = XCSwiftPackageProductDependency;
 			productName = CleanCore;

@@ -40,6 +40,28 @@ targets:
         INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.utilities
         INFOPLIST_KEY_NSHumanReadableCopyright: "© 2026 David Arsénio Martins"
         SWIFT_EMIT_LOC_STRINGS: NO
+  # The Mac App Store build: the same sources, inside the App Sandbox.
+  MacDeepCleanAppStore:
+    type: application
+    platform: macOS
+    sources:
+      - MacDeepClean
+    dependencies:
+      - package: CleanCore
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: dev.ividi.MacDeepClean
+        PRODUCT_NAME: MacDeepClean
+        GENERATE_INFOPLIST_FILE: YES
+        ENABLE_HARDENED_RUNTIME: YES
+        CODE_SIGN_ENTITLEMENTS: AppStore/MacDeepClean.entitlements
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        INFOPLIST_KEY_CFBundleDisplayName: MacDeepClean
+        INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.utilities
+        INFOPLIST_KEY_NSHumanReadableCopyright: "© 2026 David Arsénio Martins"
+        INFOPLIST_KEY_ITSAppUsesNonExemptEncryption: NO
+        SWIFT_EMIT_LOC_STRINGS: NO
   MacDeepCleanTests:
     type: bundle.unit-test
     platform: macOS
@@ -77,5 +99,13 @@ schemes:
       targets:
         - MacDeepCleanTests
         - MacDeepCleanUITests
+    archive:
+      config: Release
+  MacDeepCleanAppStore:
+    build:
+      targets:
+        MacDeepCleanAppStore: all
+    run:
+      config: Debug
     archive:
       config: Release
