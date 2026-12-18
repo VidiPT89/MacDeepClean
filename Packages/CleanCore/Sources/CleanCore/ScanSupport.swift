@@ -22,9 +22,9 @@ final class ProgressTracker: @unchecked Sendable {
         handler(snapshot)
     }
 
-    func found(_ path: String, bytes added: Int64, countsAsStep: Bool = true) {
+    func found(_ path: String, bytes added: Int64, items count: Int = 1, countsAsStep: Bool = true) {
         lock.lock()
-        items += 1
+        items += count
         bytes += added
         if countsAsStep { done += 1 }
         let snapshot = ScanProgress(currentPath: path, itemsFound: items, bytesFound: bytes, fraction: fraction)

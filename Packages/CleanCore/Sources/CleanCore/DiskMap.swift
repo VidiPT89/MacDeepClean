@@ -40,6 +40,8 @@ public struct DiskMapScanner: Sendable {
         var stack: [Builder] = []
         var counter = SizeCounter()
         var finished: DiskNode?
+        var pendingItems = 0
+        var pendingBytes: Int64 = 0
 
         func close() {
             guard var builder = stack.popLast() else { return }
@@ -71,6 +73,13 @@ public struct DiskMapScanner: Sendable {
             if entry.level > 0, exclusions.contains(path: entry.path) { return .skipContents }
 
             let size = counter.add(entry)
+            pendingItems += 1
+            pendingBytes += size
+            if pendingItems >= 64 {
+                tracker.found(entry.path, bytes: pendingBytes, items: pendingItems, countsAsStep: false)
+                pendingItems = 0
+                pendingBytes = 0
+            }
             if entry.isDirectory {
                 let isPackage = Packages.isPackage(path: entry.path)
                 let parentInPackage = stack.last.map { $0.insidePackage || $0.node.isPackage } ?? false
@@ -78,7 +87,6 @@ public struct DiskMapScanner: Sendable {
                                                     isPackage: isPackage, isRemainder: false, itemCount: 0,
                                                     children: [], isTruncated: false),
                                      level: entry.level, insidePackage: parentInPackage))
-                if entry.level <= 3 { tracker.found(entry.path, bytes: 0, countsAsStep: false) }
                 return .proceed
             }
             guard !stack.isEmpty else {
