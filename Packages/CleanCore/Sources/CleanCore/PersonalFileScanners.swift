@@ -48,7 +48,10 @@ public struct LargeFilesScanner: Scanner {
     public func scan(root: FileSystemRoot, progress: @escaping ProgressHandler) async throws -> [CleanItem] {
         let tracker = ProgressTracker(progress)
         var items: [CleanItem] = []
+        // A folder listed inside another one would give every file twice.
+        var seen = Set<String>()
         try PersonalWalk.visit(folders, root: root, exclusions: exclusions, tracker: tracker, includePackages: true) { entry in
+            guard seen.insert(entry.path).inserted else { return }
             var size = entry.allocatedSize
             if entry.isDirectory {
                 // A package counts as one item, with the size of everything inside it.
@@ -164,8 +167,14 @@ public struct DuplicateFinder: Scanner {
         return groups.sorted { ($0.reclaimable, $0.digest) > ($1.reclaimable, $1.digest) }
     }
 
+    /// A file kept in iCloud whose content is not on this Mac. Reading it would download it.
+    static func isNotDownloaded(_ url: URL) -> Bool {
+        var info = stat()
+        return lstat(url.path, &info) == 0 && info.st_flags & UInt32(SF_DATALESS) != 0
+    }
+
     static func edgeDigest(_ url: URL, size: Int64) -> String? {
-        guard let handle = try? FileHandle(forReadingFrom: url) else { return nil }
+        guard !isNotDownloaded(url), let handle = try? FileHandle(forReadingFrom: url) else { return nil }
         defer { try? handle.close() }
         var hasher = SHA256()
         guard let head = try? handle.read(upToCount: edgeLength) else { return nil }

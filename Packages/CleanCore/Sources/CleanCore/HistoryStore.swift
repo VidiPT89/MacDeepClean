@@ -39,7 +39,7 @@ public struct HistoryEntry: Codable, Sendable, Identifiable, Hashable {
         let trashed = report.outcomes.compactMap { outcome -> TrashedItem? in
             guard outcome.result == .removed, let url = outcome.trashedURL else { return nil }
             return TrashedItem(originalPath: outcome.item.url.path, trashedPath: url.path, size: outcome.item.size,
-                               category: outcome.item.category)
+                               category: outcome.item.category, fileID: outcome.trashedFileID)
         }
         .sorted { $0.size > $1.size }
         self.init(date: date, bytesFreed: report.bytesFreed, itemCount: report.removedCount,
@@ -68,9 +68,27 @@ public struct HistoryStore: Sendable {
 
     public init(file: URL) { self.file = file }
 
-    private struct Document: Codable {
+    private struct Document: Encodable {
         var version: Int
         var entries: [HistoryEntry]
+    }
+
+    /// Reads what it can: one entry this version does not understand must not cost the others.
+    private struct Lossy<Value: Decodable>: Decodable {
+        let value: Value?
+        init(from decoder: Decoder) throws { value = try? Value(from: decoder) }
+    }
+
+    private struct ReadDocument: Decodable {
+        var version: Int
+        var entries: [Lossy<HistoryEntry>]
+    }
+
+    /// Keeps a copy of a file that could not be read in full, so the next save does not erase what it held.
+    private func setAside() {
+        let copy = file.deletingLastPathComponent()
+            .appendingPathComponent("history.unreadable-\(Int(Date().timeIntervalSince1970)).json")
+        try? FileManager.default.copyItem(at: file, to: copy)
     }
 
     /// Format of the first version of the file: a bare list, without the per-category detail.
@@ -96,8 +114,10 @@ public struct HistoryStore: Sendable {
     /// Entries, most recent first. Old files are converted and saved in the current format.
     public func load() -> [HistoryEntry] {
         guard let data = try? Data(contentsOf: file) else { return [] }
-        if let document = try? Self.decoder.decode(Document.self, from: data) {
-            return document.entries.sorted { $0.date > $1.date }
+        if let document = try? Self.decoder.decode(ReadDocument.self, from: data) {
+            let entries = document.entries.compactMap(\.value)
+            if entries.count < document.entries.count { setAside() }
+            return entries.sorted { $0.date > $1.date }
         }
         if let legacy = try? Self.decoder.decode([LegacyEntry].self, from: data) {
             let migrated = legacy.map {
@@ -106,6 +126,7 @@ public struct HistoryStore: Sendable {
             try? save(migrated)
             return migrated.sorted { $0.date > $1.date }
         }
+        setAside()
         return []
     }
 

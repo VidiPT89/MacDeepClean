@@ -205,7 +205,10 @@ import Testing
         ])
         // Found by name only: left for the user to decide.
         #expect(related.first { $0.name == "Sketchboard" }?.preselected == false)
-        #expect(related.filter { $0.name != "Sketchboard" }.allSatisfy { $0.preselected })
+        // Close to the identifier, but not exactly it: also left for the user.
+        let loose: Set<String> = ["Sketchboard", "dev.northwind.Sketchboard.updater.plist"]
+        #expect(related.first { $0.name == "dev.northwind.Sketchboard.updater.plist" }?.preselected == false)
+        #expect(related.filter { !loose.contains($0.name) }.allSatisfy { $0.preselected })
 
         let bundle = try await AppInventory.bundleItem(for: sketchboard)
         let report = await Cleaner(root: tree.root).clean([bundle] + related)

@@ -97,12 +97,23 @@ public enum AppInventory {
         let tracker = ProgressTracker(progress)
         let id = app.bundleID.lowercased()
         let nameMatchLocations: Set<String> = ["Application Support", "Caches", "Logs"]
+        // Other installed apps with a longer identifier: "com.acme.notes.beta" is not part of "com.acme.notes".
+        let relatives = installedBundleIDs(root: root).map { $0.lowercased() }.filter { $0 != id && $0.count > id.count }
         var items: [CleanItem] = []
         for location in AppDataLocations.all {
             var byName = Set<URL>()
             let matches = DiskMeasure.children(of: root.library(location)).filter { url in
                 let name = url.lastPathComponent.lowercased()
-                if name == id || name.hasPrefix(id + ".") || name.hasSuffix("." + id) { return true }
+                let base = LeftoversScanner.identifier(from: url.lastPathComponent).lowercased()
+                if base == id { return true }
+                if name.hasPrefix(id + ".") || name.hasSuffix("." + id) {
+                    if relatives.contains(where: { base == $0 || base.hasPrefix($0 + ".") || base.hasSuffix("." + $0) }) {
+                        return false
+                    }
+                    // Close to the identifier but not it: shown, and left for the user to tick.
+                    byName.insert(url)
+                    return true
+                }
                 if nameMatchLocations.contains(location), name == app.name.lowercased() {
                     byName.insert(url)
                     return true
@@ -164,7 +175,12 @@ public struct LeftoversScanner: Scanner {
 
         func belongsToInstalledApp(_ id: String) -> Bool {
             if installedSet.contains(id) || vendors.contains(Self.vendor(id)) { return true }
-            return installed.contains { id.hasPrefix($0 + ".") || $0.hasPrefix(id + ".") }
+            if installed.contains(where: { id.hasPrefix($0 + ".") || $0.hasPrefix(id + ".") }) { return true }
+            // Apps kept outside the Applications folders (a games library, an external drive) are known to the system.
+            guard !root.isSimulated,
+                  let found = LSCopyApplicationURLsForBundleIdentifier(id as CFString, nil)?.takeRetainedValue() as? [URL]
+            else { return false }
+            return !found.isEmpty
         }
 
         var items: [CleanItem] = []

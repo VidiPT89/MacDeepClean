@@ -7,12 +7,15 @@ public struct TrashedItem: Codable, Sendable, Hashable, Identifiable {
     public var trashedPath: String
     public var size: Int64
     public var category: CleanCategory
+    /// The file number the item had in the Trash. Another item that later takes the same name there has a different one.
+    public var fileID: UInt64?
 
-    public init(originalPath: String, trashedPath: String, size: Int64, category: CleanCategory) {
+    public init(originalPath: String, trashedPath: String, size: Int64, category: CleanCategory, fileID: UInt64? = nil) {
         self.originalPath = originalPath
         self.trashedPath = trashedPath
         self.size = size
         self.category = category
+        self.fileID = fileID
     }
 
     public var name: String { URL(fileURLWithPath: originalPath).lastPathComponent }
@@ -55,6 +58,7 @@ public struct Restorer: Sendable {
               !root.trashLocations.contains(where: { destination.isSameOrInside($0.canonical) }) else { return .notAllowed }
         if let base = root.sandboxBase, !(source.isInside(base) && destination.isInside(base)) { return .notAllowed }
         guard exists(source) else { return .noLongerInTrash }
+        if let expected = item.fileID, Cleaner.fileID(source) != expected { return .noLongerInTrash }
         guard !exists(destination) else { return .placeTaken }
         return nil
     }

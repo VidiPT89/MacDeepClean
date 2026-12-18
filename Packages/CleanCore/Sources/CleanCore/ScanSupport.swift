@@ -70,7 +70,7 @@ enum ScanSupport {
 
     /// Measures each URL and turns it into an item. Entries that cannot be read are skipped.
     static func measure(
-        _ urls: [URL], exclusions: ExclusionList, tracker: ProgressTracker,
+        _ urls: [URL], exclusions: ExclusionList, tracker: ProgressTracker, includeEmpty: Bool = false,
         make: @escaping @Sendable (_ url: URL, _ size: Int64, _ modified: Date?, _ accessed: Date?, _ isDirectory: Bool) -> CleanItem?
     ) async throws -> [CleanItem] {
         let candidates = urls.filter { !exclusions.protects($0) }
@@ -80,7 +80,7 @@ enum ScanSupport {
             tracker.visiting(url.path)
             let size = try DiskMeasure.size(of: url, exclusions: exclusions)
             let attributes = DiskMeasure.attributes(of: url)
-            guard size > 0, let item = make(url, size, attributes.modified, attributes.accessed, attributes.isDirectory) else {
+            guard size > 0 || includeEmpty, let item = make(url, size, attributes.modified, attributes.accessed, attributes.isDirectory) else {
                 tracker.step()
                 return nil
             }

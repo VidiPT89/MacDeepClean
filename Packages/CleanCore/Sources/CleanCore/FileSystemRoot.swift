@@ -16,11 +16,20 @@ public struct FileSystemRoot: Sendable, Hashable {
 
     public var isSimulated: Bool { sandboxBase != nil }
 
+    /// The user's real home folder. Inside the App Sandbox the usual calls answer with the app's
+    /// own container instead, so the account record is asked.
+    static let userHome: URL = {
+        if let record = getpwuid(getuid()), let directory = record.pointee.pw_dir {
+            return URL(fileURLWithFileSystemRepresentation: directory, isDirectory: true, relativeTo: nil)
+        }
+        return FileManager.default.homeDirectoryForCurrentUser
+    }()
+
     public static let real = FileSystemRoot(
-        home: FileManager.default.homeDirectoryForCurrentUser.resolvingSymlinksInPath().standardizedFileURL,
+        home: userHome.resolvingSymlinksInPath().standardizedFileURL,
         applicationDirs: [
             URL(fileURLWithPath: "/Applications"),
-            FileManager.default.homeDirectoryForCurrentUser.appendingPathComponent("Applications")
+            userHome.appendingPathComponent("Applications")
         ],
         systemLibrary: URL(fileURLWithPath: "/Library"),
         volumes: URL(fileURLWithPath: "/Volumes"),

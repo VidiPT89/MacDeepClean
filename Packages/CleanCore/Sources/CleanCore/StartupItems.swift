@@ -10,7 +10,7 @@ public struct StartupItem: Identifiable, Sendable, Hashable {
         case globalDaemon
     }
 
-    public var id: String { label + "|" + scope.rawValue }
+    public var id: String { label + "|" + scope.rawValue + (isDisabled ? "|off" : "") }
     public let plist: URL
     public let label: String
     public let program: String?
@@ -113,7 +113,8 @@ public struct StartupManager: Sendable {
         let fm = FileManager.default
         try fm.createDirectory(at: storage, withIntermediateDirectories: true)
         let destination = storage.appendingPathComponent(item.plist.lastPathComponent)
-        guard !fm.fileExists(atPath: destination.path) else { throw StartupError.nameTaken }
+        // An older switched-off copy with the same name gives way to this one. It goes to the Trash, not away.
+        if fm.fileExists(atPath: destination.path) { try root.moveToTrash(destination) }
         controller.unload(plist: item.plist)
         try fm.moveItem(at: item.plist, to: destination)
         return StartupItem(plist: destination, label: item.label, program: item.program,
@@ -129,9 +130,13 @@ public struct StartupManager: Sendable {
         let fm = FileManager.default
         try fm.createDirectory(at: userAgents, withIntermediateDirectories: true)
         let destination = userAgents.appendingPathComponent(item.plist.lastPathComponent)
-        guard !fm.fileExists(atPath: destination.path) else { throw StartupError.nameTaken }
-        try fm.moveItem(at: item.plist, to: destination)
-        controller.load(plist: destination)
+        if fm.fileExists(atPath: destination.path) {
+            // Its app has put a new copy in place meanwhile: that one is in charge, and the old one goes to the Trash.
+            try root.moveToTrash(item.plist)
+        } else {
+            try fm.moveItem(at: item.plist, to: destination)
+            controller.load(plist: destination)
+        }
         return StartupItem(plist: destination, label: item.label, program: item.program,
                            programExists: item.programExists, scope: .userAgent, owner: item.owner, isDisabled: false)
     }

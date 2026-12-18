@@ -13,11 +13,14 @@ public struct CleanOutcome: Sendable {
     public let result: Result
     /// Where the item now sits in the Trash, when it was moved there.
     public let trashedURL: URL?
+    /// The file number of the item in the Trash, to recognise it later.
+    public let trashedFileID: UInt64?
 
-    public init(item: CleanItem, result: Result, trashedURL: URL? = nil) {
+    public init(item: CleanItem, result: Result, trashedURL: URL? = nil, trashedFileID: UInt64? = nil) {
         self.item = item
         self.result = result
         self.trashedURL = trashedURL
+        self.trashedFileID = trashedFileID
     }
 }
 
@@ -56,8 +59,12 @@ public struct Cleaner: Sendable {
     /// - Parameters:
     ///   - scope: folders the user picked for this operation (large files, duplicates).
     ///   - duplicateGroups: sets of identical files. At least one file of each set always stays.
+    ///   - scannedDates: when each duplicate was last changed at scan time, by path. A copy edited since then no longer counts as a copy.
+    ///   - runningBundleIDs: asked once, right before removing: files of an app that is open now are left alone.
     ///   - progress: called after each item with the number handled so far.
     public func clean(_ items: [CleanItem], scope: [URL] = [], duplicateGroups: [[URL]] = [],
+                      scannedDates: [String: Date] = [:],
+                      runningBundleIDs: @Sendable () -> Set<String> = { [] },
                       progress: (@Sendable (_ done: Int, _ total: Int, _ item: CleanItem) -> Void)? = nil) async -> CleanReport {
         let fm = FileManager.default
         var doomed = Set(items.map { $0.url.standardizedFileURL.path })
@@ -66,11 +73,21 @@ public struct Cleaner: Sendable {
         var spared = Set<String>()
         for group in duplicateGroups {
             let existing = group.map { $0.standardizedFileURL.path }.filter { fm.fileExists(atPath: $0) }
-            guard !existing.isEmpty, existing.allSatisfy(doomed.contains), let keep = existing.first else { continue }
+            // Only a copy that is still what was scanned can stand in for the others.
+            let intact = existing.filter { path in
+                guard let scanned = scannedDates[path] else { return true }
+                guard let current = Self.modificationDate(URL(fileURLWithPath: path)) else { return false }
+                return abs(current.timeIntervalSince(scanned)) <= 1
+            }
+            guard !intact.contains(where: { !doomed.contains($0) }), let keep = intact.first ?? existing.first else { continue }
             doomed.remove(keep)
             spared.insert(keep)
         }
 
+        let running = Set(runningBundleIDs().map { $0.lowercased() })
+        // Apps go first: when an app cannot be removed, its files stay with it.
+        let items = items.filter { $0.category == .application } + items.filter { $0.category != .application }
+        var keptApps = Set<String>()
         var outcomes: [CleanOutcome] = []
         outcomes.reserveCapacity(items.count)
         for (index, item) in items.enumerated() {
@@ -82,23 +99,42 @@ public struct Cleaner: Sendable {
             if spared.contains(path) {
                 deletionGuard.log.record(path, category: item.category, reason: .lastCopy)
                 outcomes.append(CleanOutcome(item: item, result: .refused(.lastCopy)))
+            } else if item.category == .appData, let owner = item.ownerBundleID, keptApps.contains(owner) {
+                outcomes.append(CleanOutcome(item: item, result: .refused(.appNotRemoved)))
+            } else if let owner = item.ownerBundleID, running.contains(owner.lowercased()) {
+                deletionGuard.log.record(path, category: item.category, reason: .appIsRunning)
+                outcomes.append(CleanOutcome(item: item, result: .refused(.appIsRunning)))
             } else if Self.changedSinceScan(item) {
                 deletionGuard.log.record(path, category: item.category, reason: .changedSinceScan)
                 outcomes.append(CleanOutcome(item: item, result: .refused(.changedSinceScan)))
-            } else if case .refused(let reason) = deletionGuard.evaluate(item.url, category: item.category, scope: scope) {
+            } else if case .refused(let reason) = deletionGuard.evaluate(item.url, category: item.category, scope: scope, deep: true) {
                 outcomes.append(CleanOutcome(item: item, result: .refused(reason)))
             } else {
                 do {
                     let trashed = try root.moveToTrash(item.url)
-                    outcomes.append(CleanOutcome(item: item, result: .removed, trashedURL: trashed))
+                    outcomes.append(CleanOutcome(item: item, result: .removed, trashedURL: trashed,
+                                                 trashedFileID: Self.fileID(trashed)))
                 } catch {
                     outcomes.append(CleanOutcome(item: item, result: .failed(error.localizedDescription)))
                 }
+            }
+            if item.category == .application, outcomes.last?.result != .removed, let owner = item.ownerBundleID {
+                keptApps.insert(owner)
             }
             progress?(index + 1, items.count, item)
             await Task.yield()
         }
         return CleanReport(outcomes: outcomes)
+    }
+
+    static func modificationDate(_ url: URL) -> Date? {
+        try? url.resourceValues(forKeys: [.contentModificationDateKey]).contentModificationDate
+    }
+
+    /// The file number of an entry, without following a link.
+    public static func fileID(_ url: URL) -> UInt64? {
+        var info = stat()
+        return lstat(url.path, &info) == 0 ? UInt64(info.st_ino) : nil
     }
 
     /// A personal file that was edited after the scan is not the file the user reviewed, and a
@@ -121,7 +157,7 @@ public struct TrashManager: Scanner {
         for location in root.trashLocations {
             let isHome = location.path == root.trash.path
             let volume = isHome ? "" : location.deletingLastPathComponent().deletingLastPathComponent().lastPathComponent
-            items += try await ScanSupport.measure(DiskMeasure.children(of: location), exclusions: .none, tracker: tracker) { url, size, modified, accessed, isDir in
+            items += try await ScanSupport.measure(DiskMeasure.children(of: location), exclusions: .none, tracker: tracker, includeEmpty: true) { url, size, modified, accessed, isDir in
                 CleanItem(url: url, size: size, modified: modified, accessed: accessed, category: .trash,
                           safety: .review, kind: .trashed, group: volume, isDirectory: isDir)
             }

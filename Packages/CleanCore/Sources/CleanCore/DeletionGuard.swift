@@ -11,6 +11,9 @@ public enum Refusal: String, Error, Sendable, Codable, CaseIterable {
     case protectedApplication
     case lastCopy
     case changedSinceScan
+    case appIsRunning
+    case containsProtectedItem
+    case appNotRemoved
 }
 
 public enum GuardVerdict: Equatable, Sendable {
@@ -76,8 +79,12 @@ public struct DeletionGuard: Sendable {
 
     /// Decides whether `url` may be removed as part of `category`.
     /// - Parameter scope: folders the user picked for this operation (large files, duplicates).
-    public func evaluate(_ url: URL, category: CleanCategory, scope: [URL] = []) -> GuardVerdict {
-        let verdict = decide(url, category: category, scope: scope)
+    /// - Parameter deep: also look inside a folder for protected items. Used right before removing, because it reads the whole folder.
+    public func evaluate(_ url: URL, category: CleanCategory, scope: [URL] = [], deep: Bool = false) -> GuardVerdict {
+        var verdict = decide(url, category: category, scope: scope)
+        if deep, verdict.isAllowed, category == .diskMap, containsProtectedItem(url) {
+            verdict = .refused(.containsProtectedItem)
+        }
         if case .refused(let reason) = verdict {
             log.record(url.path, category: category, reason: reason)
         }
@@ -91,8 +98,9 @@ public struct DeletionGuard: Sendable {
         if let refusal = check(location, category: category, scope: scope) { return .refused(refusal) }
 
         // If the entry is itself a link, what it points to must also be inside the allowed area.
+        // In the Trash a link is deleted as a link, so where it points does not matter.
         let target = lexical.canonical
-        if target.path != location.path, check(target, category: category, scope: scope) != nil {
+        if category != .trash, target.path != location.path, check(target, category: category, scope: scope) != nil {
             return .refused(.symbolicLinkEscape)
         }
         return .allowed
@@ -130,24 +138,50 @@ public struct DeletionGuard: Sendable {
     private func checkHome(_ url: URL) -> Refusal? {
         let home = root.home
         if url.path == home.path || home.isInside(url) { return .protectedLocation }
-        guard url.isInside(home) else { return nil }
-
-        for folder in Self.standardHomeFolders where url.path == home.appendingPathComponent(folder).path {
-            return .protectedLocation
-        }
-        for tree in Self.protectedHomeTrees where url.isSameOrInside(home.appendingPathComponent(tree)) {
-            return .protectedLocation
-        }
-        let relative = url.path.dropFirst(home.path.count)
-        for component in relative.split(separator: "/") {
-            let lower = component.lowercased()
-            if let dot = lower.lastIndex(of: "."),
-               Self.protectedLibraryExtensions.contains(String(lower[lower.index(after: dot)...])) {
+        var relative = Substring(url.path)
+        if url.isInside(home) {
+            for folder in Self.standardHomeFolders where url.path == home.appendingPathComponent(folder).path {
                 return .protectedLocation
             }
-            if Self.passwordManagerMarkers.contains(where: { lower.contains($0) }) { return .protectedLocation }
+            for tree in Self.protectedHomeTrees where url.isSameOrInside(home.appendingPathComponent(tree)) {
+                return .protectedLocation
+            }
+            relative = url.path.dropFirst(home.path.count)
+        } else {
+            // Other people's home folders are theirs. The shared folder is for everyone.
+            let users = home.deletingLastPathComponent()
+            if url.isInside(users), !url.isInside(users.appendingPathComponent("Shared")) { return .protectedLocation }
+            if let base = root.sandboxBase, url.isInside(base) { relative = url.path.dropFirst(base.path.count) }
+        }
+        // Photo and music libraries and password managers are off limits wherever they are kept.
+        for component in relative.split(separator: "/") where Self.isProtectedName(component) {
+            return .protectedLocation
         }
         return nil
+    }
+
+    static func isProtectedName(_ name: Substring) -> Bool {
+        let lower = name.lowercased()
+        if let dot = lower.lastIndex(of: "."),
+           protectedLibraryExtensions.contains(String(lower[lower.index(after: dot)...])) {
+            return true
+        }
+        return passwordManagerMarkers.contains { lower.contains($0) }
+    }
+
+    /// A folder is only as removable as what it holds. When it is too big to check, it stays.
+    func containsProtectedItem(_ url: URL) -> Bool {
+        let values = try? url.resourceValues(forKeys: [.isDirectoryKey, .isSymbolicLinkKey])
+        guard values?.isDirectory == true, values?.isSymbolicLink != true, !Packages.isPackage(path: url.path) else { return false }
+        guard let enumerator = FileManager.default.enumerator(at: url, includingPropertiesForKeys: nil) else { return true }
+        var seen = 0
+        for case let child as URL in enumerator {
+            seen += 1
+            if seen > 300_000 { return true }
+            if Self.isProtectedName(Substring(child.lastPathComponent)) { return true }
+            if Packages.isPackage(path: child.path) { enumerator.skipDescendants() }
+        }
+        return false
     }
 
     private func checkAllowedArea(_ url: URL, category: CleanCategory, scope: [URL]) -> Refusal? {
