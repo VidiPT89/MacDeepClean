@@ -125,6 +125,7 @@ struct MainView: View {
                            message: L("macOS lets this app look only where you allow. Choose your home folder once, and MacDeepClean can find what is taking up space. Nothing is removed without your confirmation."),
                        actionTitle: L("Choose Home Folder…"), action: { model.grantHomeAccess() },
                        secondaryTitle: L("Explore with sample data"), secondaryAction: { Task { await model.enterDemo() } })
+                .accessibilityElement(children: .contain)
                 .accessibilityIdentifier("homeAccessNeeded")
         } else {
             moduleView
