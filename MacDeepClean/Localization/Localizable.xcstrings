@@ -69,6 +69,23 @@
         }
       }
     },
+    "%@ is not in the Applications folder, so there is nothing to uninstall. To remove it, move it to the Trash in Finder." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ is not in the Applications folder, so there is nothing to uninstall. To remove it, move it to the Trash in Finder."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ não está na pasta Aplicações, por isso não há nada para desinstalar. Para a remover, mova-a para o Lixo no Finder."
+          }
+        }
+      }
+    },
     "%@ is open. Quit it before uninstalling." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -613,6 +630,23 @@
         }
       }
     },
+    "Allow" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Allow"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Permitir"
+          }
+        }
+      }
+    },
     "Analysing…" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1038,6 +1072,23 @@
         }
       }
     },
+    "Choose Home Folder…" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choose Home Folder…"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Escolher pasta pessoal…"
+          }
+        }
+      }
+    },
     "Choose an app" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1051,6 +1102,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Escolha uma aplicação"
+          }
+        }
+      }
+    },
+    "Choose the Applications folder so MacDeepClean can move the app you picked to the Trash." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choose the Applications folder so MacDeepClean can move the app you picked to the Trash."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Escolha a pasta Aplicações para o MacDeepClean mover para o Lixo a aplicação que escolheu."
+          }
+        }
+      }
+    },
+    "Choose your home folder so MacDeepClean can look for what takes up space. Nothing is removed without your confirmation." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choose your home folder so MacDeepClean can look for what takes up space. Nothing is removed without your confirmation."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Escolha a sua pasta pessoal para o MacDeepClean procurar o que ocupa espaço. Nada é removido sem a sua confirmação."
           }
         }
       }
@@ -2228,6 +2313,23 @@
         }
       }
     },
+    "Holds a protected item" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Holds a protected item"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Contém um item protegido"
+          }
+        }
+      }
+    },
     "Home" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -2398,6 +2500,23 @@
         }
       }
     },
+    "Its app is open" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Its app is open"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A aplicação está aberta"
+          }
+        }
+      }
+    },
     "Its place is taken" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -2462,6 +2581,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Manter o da pasta"
+          }
+        }
+      }
+    },
+    "Kept with its app" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kept with its app"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mantido com a aplicação"
           }
         }
       }
@@ -2649,6 +2785,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Restos"
+          }
+        }
+      }
+    },
+    "Let MacDeepClean see your home folder" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Let MacDeepClean see your home folder"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deixe o MacDeepClean ver a sua pasta pessoal"
           }
         }
       }
@@ -5220,6 +5373,23 @@
         }
       }
     },
+    "Some of these files are kept in iCloud. Moving them to the Trash here removes them from your other devices too." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Some of these files are kept in iCloud. Moving them to the Trash here removes them from your other devices too."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alguns destes ficheiros estão em iCloud. Movê-los para o Lixo aqui também os remove dos seus outros dispositivos."
+          }
+        }
+      }
+    },
     "Something else now sits where this item used to be. Nothing was replaced; the item is still in the Trash." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -5522,6 +5692,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Dados temporários que as aplicações guardam para abrir mais depressa. Voltam a criá-los quando for preciso."
+          }
+        }
+      }
+    },
+    "That is not the Applications folder." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "That is not the Applications folder."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Essa não é a pasta Aplicações."
+          }
+        }
+      }
+    },
+    "That is not your home folder. Choose the folder with your name, the one that holds Documents and Downloads." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "That is not your home folder. Choose the folder with your name, the one that holds Documents and Downloads."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Essa não é a sua pasta pessoal. Escolha a pasta com o seu nome, a que contém Documentos e Transferências."
           }
         }
       }
@@ -5879,6 +6083,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Linha do tempo"
+          }
+        }
+      }
+    },
+    "To switch one off, use Login Items in System Settings." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "To switch one off, use Login Items in System Settings."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Para desligar um item, use Itens de início de sessão nas Definições do Sistema."
           }
         }
       }
@@ -6627,6 +6848,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "macOS"
+          }
+        }
+      }
+    },
+    "macOS lets this app look only where you allow. Choose your home folder once, and MacDeepClean can find what is taking up space. Nothing is removed without your confirmation." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS lets this app look only where you allow. Choose your home folder once, and MacDeepClean can find what is taking up space. Nothing is removed without your confirmation."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O macOS só deixa esta aplicação ver o que autorizar. Escolha a sua pasta pessoal uma vez e o MacDeepClean consegue encontrar o que ocupa espaço. Nada é removido sem a sua confirmação."
           }
         }
       }

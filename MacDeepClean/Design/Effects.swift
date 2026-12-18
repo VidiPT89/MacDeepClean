@@ -330,6 +330,8 @@ struct EmptyState: View {
     let message: String
     var actionTitle: String?
     var action: (() -> Void)?
+    var secondaryTitle: String?
+    var secondaryAction: (() -> Void)?
 
     var body: some View {
         VStack(spacing: Tokens.Spacing.m) {
@@ -345,6 +347,9 @@ struct EmptyState: View {
                     .buttonStyle(PrimaryButtonStyle(tint: accent))
                     .padding(.top, Tokens.Spacing.s)
                     .accessibilityIdentifier("emptyStateAction")
+            }
+            if let secondaryTitle, let secondaryAction {
+                Button(secondaryTitle, action: secondaryAction).buttonStyle(SecondaryButtonStyle())
             }
         }
         .padding(Tokens.Spacing.xl)

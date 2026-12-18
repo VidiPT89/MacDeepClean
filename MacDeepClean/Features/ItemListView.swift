@@ -2,6 +2,7 @@ import AppKit
 import CleanCore
 import QuickLook
 import SwiftUI
+import UniformTypeIdentifiers
 
 /// Icons and names of files and of the apps that own them, looked up once and remembered.
 @MainActor
@@ -13,7 +14,12 @@ enum AppIcons {
     static func icon(forFile url: URL) -> NSImage {
         let key = url.path as NSString
         if let cached = cache.object(forKey: key) { return cached }
-        let image = NSWorkspace.shared.icon(forFile: url.path)
+        var image = NSWorkspace.shared.icon(forFile: url.path)
+        if url.pathExtension.lowercased() == "app", let info = Bundle(url: url)?.infoDictionary,
+           info["CFBundleIconFile"] == nil, info["CFBundleIconName"] == nil {
+            // An app that ships no icon of its own gets the standard one, not an empty square.
+            image = NSWorkspace.shared.icon(for: .applicationBundle)
+        }
         cache.setObject(image, forKey: key)
         return image
     }

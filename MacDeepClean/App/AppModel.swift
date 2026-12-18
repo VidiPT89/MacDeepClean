@@ -11,6 +11,7 @@ final class AppModel {
     let settings = AppSettings.shared
     let monitor = SystemMonitor()
     let refusals = RefusalLog()
+    let access = FolderAccess.shared
 
     private(set) var root: FileSystemRoot = .real
     private(set) var isDemo = false
@@ -57,6 +58,7 @@ final class AppModel {
 
     func start() async {
         monitor.start()
+        access.resume()
         refreshAccess()
         if AppEnvironment.startsInDemo {
             await enterDemo()
@@ -79,6 +81,18 @@ final class AppModel {
         let granted = FullDiskAccess.isGranted
         if granted != hasFullDiskAccess { hasFullDiskAccess = granted }
     }
+
+    /// In the sandbox the app sees the home folder only once the user has handed it over.
+    var needsHomeAccess: Bool { FolderAccess.isSandboxed && !isDemo && !access.has(.home) }
+
+    func grantHomeAccess() {
+        guard access.request(.home) else { return }
+        refreshAccess()
+        resetForRoot()
+    }
+
+    /// Switching agents off means talking to launchd, which the sandbox does not allow.
+    var canToggleStartupItems: Bool { !FolderAccess.isSandboxed || isDemo }
 
     /// Tools that see less without Full Disk Access.
     func isLimited(_ module: AppModule) -> Bool {
@@ -120,6 +134,8 @@ final class AppModel {
         duplicateFolders = ["Documents", "Desktop", "Downloads"].map { root.home($0) }
         history = historyStore.load()
         startupItems = startupManager.items()
+        // The list of apps on screen belongs to the Mac that was just left.
+        if module == .uninstaller { loadApps(force: true) }
     }
 
     // MARK: Demo mode
@@ -237,7 +253,7 @@ final class AppModel {
     // MARK: Smart Scan
 
     func runSmartScan() {
-        guard smartPhase != .scanning else { return }
+        guard smartPhase != .scanning, !needsHomeAccess else { return }
         smartPhase = .scanning
         let tasks = [scanJunk(smart: true), scanDeveloper(smart: true), scanTrash()]
         smartTask = Task { [weak self] in
@@ -260,8 +276,11 @@ final class AppModel {
         return smartPhase == .scanning ? min(fraction, 0.99) : fraction
     }
     var smartBytesFound: Int64 { junk.progress.bytesFound + developer.progress.bytesFound }
-    var smartItems: [CleanItem] { junk.items + developer.items }
-    var smartSelected: [CleanItem] { junk.selectedItems + developer.selectedItems }
+    /// Only the categories Smart Scan is set to cover, whatever else the two tools have found since.
+    var smartItems: [CleanItem] { (junk.items + developer.items).filter { settings.smartCategories.contains($0.category) } }
+    var smartSelected: [CleanItem] {
+        (junk.selectedItems + developer.selectedItems).filter { settings.smartCategories.contains($0.category) }
+    }
     var smartCurrentPath: String {
         [junk, developer, trash].first { $0.isScanning && !$0.progress.currentPath.isEmpty }?.progress.currentPath ?? ""
     }
@@ -276,6 +295,7 @@ final class AppModel {
     }
 
     func runCurrentModuleScan() {
+        guard !needsHomeAccess || module == .monitor || module == .history else { return }
         switch module {
         case .smartScan: runSmartScan()
         case .systemJunk: scanJunk()
@@ -294,7 +314,7 @@ final class AppModel {
 
     func stopScanning() {
         if smartPhase == .scanning { stopSmartScan() }
-        for store in [junk, developer, trash, large, duplicates, leftovers, appFiles] { store.cancel() }
+        for store in [junk, developer, trash, large, duplicates, leftovers] { store.cancel() }
         diskMap.cancel()
     }
 
@@ -356,6 +376,11 @@ final class AppModel {
     /// Opens a dropped app in the uninstaller.
     func openInUninstaller(_ url: URL) {
         guard let app = AppInventory.app(at: url) else { return }
+        // Only an installed app can be uninstalled: one sitting in Downloads or on a disk image shares its files with the installed copy.
+        guard app.isProtected || DeletionGuard(root: root, exclusions: exclusions).evaluate(app.url, category: .application).isAllowed else {
+            notice = L("%@ is not in the Applications folder, so there is nothing to uninstall. To remove it, move it to the Trash in Finder.", app.name)
+            return
+        }
         module = .uninstaller
         if !apps.contains(where: { $0.id == app.id }) { loadApps() }
         select(app: app)
@@ -371,6 +396,8 @@ final class AppModel {
             notice = L("Quit %@ before uninstalling it.", app.name)
             return
         }
+        // Moving an app out of /Applications needs that folder handed over too.
+        if FolderAccess.isSandboxed, !isDemo, app.url.path.hasPrefix("/Applications/"), !access.request(.applications) { return }
         requestClean(appFiles.selectedItems, module: .uninstaller)
     }
 
@@ -404,6 +431,10 @@ final class AppModel {
         let run = CleanRun(request: request, diskTotal: monitor.diskTotal, diskUsedBefore: monitor.diskUsed)
         cleanRun = run
         let (root, exclusions, refusals) = (root, exclusions, refusals)
+        let demo = isDemo
+        let scannedDates = Dictionary(duplicateGroups.flatMap(\.files).compactMap { file in
+            file.modified.map { (file.url.standardizedFileURL.path, $0) }
+        }, uniquingKeysWith: { first, _ in first })
         let counter = ProgressRelay()
         Task { [weak self] in
             let poll = Task {
@@ -419,7 +450,11 @@ final class AppModel {
                 }
             } else {
                 report = await Cleaner(root: root, exclusions: exclusions, log: refusals)
-                    .clean(request.items, scope: request.scope, duplicateGroups: request.duplicateGroups) { done, _, item in
+                    .clean(request.items, scope: request.scope, duplicateGroups: request.duplicateGroups,
+                           scannedDates: scannedDates, runningBundleIDs: {
+                               // Asked again now: an app may have been opened since the scan.
+                               demo ? ["io.lumen.Player"] : Set(NSWorkspace.shared.runningApplications.compactMap(\.bundleIdentifier))
+                           }) { done, _, item in
                         counter.update(ScanProgress(currentPath: item.url.path, itemsFound: done))
                     }
             }

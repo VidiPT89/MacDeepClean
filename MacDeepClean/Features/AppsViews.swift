@@ -145,7 +145,8 @@ struct StartupView: View {
                            message: L("No launch agents or daemons were found."))
             } else {
                 List {
-                    section(L("Yours"), L("You can switch these off and back on. Nothing is deleted."), scope: .userAgent)
+                    section(L("Yours"), model.canToggleStartupItems ? L("You can switch these off and back on. Nothing is deleted.")
+                                : L("To switch one off, use Login Items in System Settings."), scope: .userAgent)
                     section(L("For every user"), L("Installed for all accounts. Read-only."), scope: .globalAgent)
                     section(L("System services"), L("Run in the background as the system. Read-only."), scope: .globalDaemon)
                 }
@@ -202,7 +203,7 @@ struct StartupView: View {
                     .foregroundStyle(Tokens.Palette.textTertiary).lineLimit(1).truncationMode(.middle)
             }
             Spacer()
-            if item.scope == .userAgent {
+            if item.scope == .userAgent, model.canToggleStartupItems {
                 Toggle(L("Enabled"), isOn: Binding(get: { !item.isDisabled }, set: { model.setStartupItem(item, enabled: $0) }))
                     .toggleStyle(.switch)
                     .labelsHidden()

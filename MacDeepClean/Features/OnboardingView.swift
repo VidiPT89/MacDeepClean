@@ -17,7 +17,7 @@ struct OnboardingView: View {
                     switch step {
                     case 0: welcome
                     case 1: promises
-                    default: access
+                    default: if model.needsHomeAccess { homeAccess } else { access }
                     }
                 }
                 .id(step)
@@ -98,6 +98,32 @@ struct OnboardingView: View {
                 point("lock.shield.fill", Tokens.Palette.personal, L("System files, photo and music libraries, Mail, Messages, keychains, iCloud Drive and password managers are off limits."))
                 point("person.fill", Tokens.Palette.review, L("Your own files are never selected for you."))
                 point("wifi.slash", Tokens.Palette.textSecondary, L("No accounts, no ads, no analytics. Nothing leaves your Mac."))
+            }
+        }
+    }
+
+    /// In the sandbox: the home folder has to be handed over before anything else can be read.
+    private var homeAccess: some View {
+        VStack(spacing: Tokens.Spacing.l) {
+            FloatingIllustration(symbol: "folder.fill.badge.person.crop", accent: Tokens.Palette.cyan)
+            Text(L("Let MacDeepClean see your home folder")).font(Tokens.Typography.title)
+            Text(L("macOS lets this app look only where you allow. Choose your home folder once, and MacDeepClean can find what is taking up space. Nothing is removed without your confirmation."))
+                .font(Tokens.Typography.body).foregroundStyle(Tokens.Palette.textSecondary)
+                .multilineTextAlignment(.center)
+                .fixedSize(horizontal: false, vertical: true)
+            if model.isPreparingDemo {
+                ProgressView(L("Preparing sample files…")).controlSize(.small)
+            } else {
+                Button(L("Choose Home Folder…")) { model.grantHomeAccess() }
+                    .buttonStyle(PrimaryButtonStyle())
+                    .accessibilityIdentifier("chooseHomeFolder")
+                Button(L("Explore with sample data")) {
+                    Task {
+                        await model.enterDemo()
+                        finish()
+                    }
+                }
+                .buttonStyle(SecondaryButtonStyle())
             }
         }
     }

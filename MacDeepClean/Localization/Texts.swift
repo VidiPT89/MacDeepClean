@@ -225,6 +225,9 @@ extension Refusal {
         case .protectedApplication: L("Part of macOS")
         case .lastCopy: L("Last copy kept")
         case .changedSinceScan: L("Changed since the scan")
+        case .appIsRunning: L("Its app is open")
+        case .containsProtectedItem: L("Holds a protected item")
+        case .appNotRemoved: L("Kept with its app")
         }
     }
 }

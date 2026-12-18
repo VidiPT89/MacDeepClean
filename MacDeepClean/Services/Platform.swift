@@ -6,8 +6,7 @@ import UserNotifications
 /// Full Disk Access lets the app read the Library folders macOS protects (Mail, Safari, the Trash).
 enum FullDiskAccess {
     static var isGranted: Bool {
-        let home = FileManager.default.homeDirectoryForCurrentUser
-        let probe = home.appendingPathComponent("Library/Application Support/com.apple.TCC/TCC.db")
+        let probe = FileSystemRoot.real.home.appendingPathComponent("Library/Application Support/com.apple.TCC/TCC.db")
         if let handle = try? FileHandle(forReadingFrom: probe) {
             try? handle.close()
             return true
@@ -40,7 +39,8 @@ enum SystemLinks {
     }
 
     static func openActivityMonitor() {
-        NSWorkspace.shared.open(URL(fileURLWithPath: "/System/Applications/Utilities/Activity Monitor.app"))
+        NSWorkspace.shared.openApplication(at: URL(fileURLWithPath: "/System/Applications/Utilities/Activity Monitor.app"),
+                                           configuration: NSWorkspace.OpenConfiguration())
     }
 
     static func reveal(_ url: URL) {

@@ -98,7 +98,7 @@ struct MainView: View {
         } detail: {
             ZStack {
                 ModuleBackground(accent: model.module.accent)
-                moduleView
+                content
                     .id(model.module)
                     .transition(reduceMotion ? .opacity : .asymmetric(insertion: .opacity.combined(with: .offset(y: Tokens.Spacing.m)),
                                                                       removal: .opacity))
@@ -115,6 +115,20 @@ struct MainView: View {
             }
         }
         .navigationTitle("MacDeepClean")
+    }
+
+    /// The tools that read files wait until the home folder has been handed over.
+    @ViewBuilder private var content: some View {
+        if model.needsHomeAccess, model.module != .monitor, model.module != .history {
+            EmptyState(symbol: "folder.fill.badge.person.crop", accent: model.module.accent,
+                           title: L("Let MacDeepClean see your home folder"),
+                           message: L("macOS lets this app look only where you allow. Choose your home folder once, and MacDeepClean can find what is taking up space. Nothing is removed without your confirmation."),
+                       actionTitle: L("Choose Home Folder…"), action: { model.grantHomeAccess() },
+                       secondaryTitle: L("Explore with sample data"), secondaryAction: { Task { await model.enterDemo() } })
+                .accessibilityIdentifier("homeAccessNeeded")
+        } else {
+            moduleView
+        }
     }
 
     @ViewBuilder private var moduleView: some View {

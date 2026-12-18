@@ -7,6 +7,8 @@ struct ConfirmCleanSheet: View {
     @Environment(\.dismiss) private var dismiss
     let request: CleanRequest
 
+    @State private var touchesICloud = false
+
     private var accent: Color { request.isPermanent ? Tokens.Palette.danger : request.module.accent }
 
     var body: some View {
@@ -44,6 +46,11 @@ struct ConfirmCleanSheet: View {
             .overlay { RoundedRectangle(cornerRadius: Tokens.Radius.medium, style: .continuous).strokeBorder(Tokens.Palette.stroke) }
             .accessibilityIdentifier("confirmList")
 
+            if touchesICloud {
+                InfoBanner(symbol: "icloud.fill",
+                           text: L("Some of these files are kept in iCloud. Moving them to the Trash here removes them from your other devices too."))
+            }
+
             HStack(alignment: .firstTextBaseline) {
                 VStack(alignment: .leading, spacing: Tokens.Spacing.xxs) {
                     Text(L("Total")).font(Tokens.Typography.caption).foregroundStyle(Tokens.Palette.textSecondary)
@@ -67,6 +74,13 @@ struct ConfirmCleanSheet: View {
         }
         .padding(Tokens.Spacing.xl)
         .frame(width: Tokens.Size.sheet.width, height: Tokens.Size.sheet.height)
+        .task {
+            guard !request.isPermanent, !model.isDemo else { return }
+            let urls = request.items.filter { $0.safety == .personal }.prefix(500).map(\.url)
+            touchesICloud = await Task.detached {
+                urls.contains { (try? $0.resourceValues(forKeys: [.isUbiquitousItemKey]))?.isUbiquitousItem == true }
+            }.value
+        }
     }
 
     private var title: String {
