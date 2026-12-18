@@ -9,6 +9,7 @@ let package = Package(
     ],
     targets: [
         .target(name: "CleanCore"),
+        .executableTarget(name: "make-fixture", dependencies: ["CleanCore"]),
         .testTarget(name: "CleanCoreTests", dependencies: ["CleanCore"])
     ]
 )
