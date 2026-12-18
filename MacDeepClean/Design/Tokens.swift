@@ -58,7 +58,6 @@ enum Tokens {
         static let small: CGFloat = 6
         static let medium: CGFloat = 10
         static let large: CGFloat = 16
-        static let xLarge: CGFloat = 24
     }
 
     enum Spacing {
@@ -142,7 +141,6 @@ enum Tokens {
         static let bouncy = Animation.spring(response: 0.5, dampingFraction: 0.62)
         static let snappy = Animation.spring(response: 0.28, dampingFraction: 0.85)
         static let ease = Animation.easeInOut(duration: medium)
-        static let quick = Animation.easeOut(duration: fast)
         static let fade = Animation.easeInOut(duration: fast)
 
         /// The animation to use, or a plain fade when the user asked for less motion.
@@ -175,7 +173,6 @@ enum Tokens {
         static let tintStrong = 0.24
         static let backgroundWash = 0.20
         static let disabled = 0.45
-        static let overlay = 0.55
     }
 }
 

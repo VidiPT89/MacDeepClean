@@ -239,23 +239,6 @@
         }
       }
     },
-    "%lld files" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lld files"
-          }
-        },
-        "pt-PT" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lld ficheiros"
-          }
-        }
-      }
-    },
     "%lld groups" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -371,23 +354,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%lld%% cheio"
-          }
-        }
-      }
-    },
-    "1 file" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "1 file"
-          }
-        },
-        "pt-PT" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "1 ficheiro"
           }
         }
       }

@@ -73,7 +73,6 @@ enum ItemSort: String, CaseIterable, Identifiable {
 /// The detail list every cleaning tool uses: categories that open and close, checkboxes with three
 /// states, sorting, search, and Show in Finder, Quick Look and Add to Exclusions on each item.
 struct ItemListView: View {
-    @Environment(AppModel.self) private var model
     let store: ScanStore
     let accent: Color
     var allowsExclusion = true
@@ -277,7 +276,6 @@ struct ItemActions: View {
 
 /// A list tool from start to finish: invitation to scan, progress, results and the bar to clean them.
 struct ScanModuleView<Banner: View>: View {
-    @Environment(AppModel.self) private var model
     let module: AppModule
     let store: ScanStore
     let emptyTitle: String

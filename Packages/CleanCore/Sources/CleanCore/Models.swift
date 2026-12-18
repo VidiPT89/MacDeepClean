@@ -136,7 +136,7 @@ public protocol Scanner: Sendable {
 
 /// Paths the user asked the app never to analyse or touch.
 public struct ExclusionList: Sendable, Hashable, Codable {
-    public private(set) var paths: [String]
+    public let paths: [String]
 
     public init(_ paths: [String] = []) {
         self.paths = paths.map(Self.normalise)
@@ -162,14 +162,6 @@ public struct ExclusionList: Sendable, Hashable, Codable {
         return contains(url) || paths.contains { $0.hasPrefix(prefix) }
     }
 
-    public mutating func add(_ url: URL) {
-        let path = Self.normalise(url.path)
-        if !paths.contains(path) { paths.append(path) }
-    }
-
-    public mutating func remove(_ path: String) {
-        paths.removeAll { $0 == path }
-    }
 }
 
 /// Folders that the Finder shows as a single file. The engine never looks inside them.

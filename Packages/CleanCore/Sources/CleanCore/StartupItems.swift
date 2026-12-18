@@ -52,7 +52,6 @@ public struct InertLaunchController: LaunchController {
 
 public enum StartupError: Error, Sendable {
     case notUserItem
-    case nameTaken
 }
 
 /// Lists launch agents and daemons, and switches the user's own off and on again without losing them.

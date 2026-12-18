@@ -4,7 +4,6 @@ import SwiftUI
 /// Live readings of the Mac. The app shows what macOS reports and changes none of it.
 struct MonitorView: View {
     @Environment(AppModel.self) private var model
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var appeared = false
 
     private var accent: Color { AppModule.monitor.accent }
@@ -100,7 +99,8 @@ struct MonitorView: View {
                 IconBadge(symbol: "desktopcomputer", color: accent, size: Tokens.Size.rowIcon)
                 Text(L("This Mac")).font(Tokens.Typography.bodyStrong)
             }
-            if !monitor.computerName.isEmpty { row(L("Name"), monitor.computerName) }
+            // Sample-data mode is what gets shown to other people, so the Mac's own name stays out of it.
+            if !monitor.computerName.isEmpty, !model.isDemo { row(L("Name"), monitor.computerName) }
             row(L("macOS"), monitor.systemVersion)
             row(L("Running for"), monitor.startedAt.map(Fmt.duration(since:)) ?? L("Unavailable"))
             row(L("Temperature state"), thermalText(monitor.thermalState))

@@ -30,6 +30,8 @@
 - ✅ You see the exact list and the total before anything is removed, and personal files are never selected for you
 - ✅ Protected locations that the app never touches, plus your own exclusion list
 - ✅ A personal file or duplicate edited after the scan is left where it is
+- ✅ Photo and music libraries and password stores are protected wherever they are, and an app that is running keeps its files
+- ✅ iCloud files that are not downloaded are never read, and a cleanup that touches iCloud Drive says so first
 - ✅ Live disk, memory and CPU readings on the dashboard
 - ✅ System Monitor: processor and memory charts, disk, battery and uptime as macOS reports them, with no memory "boosters"
 - ✅ Menu bar companion: free space at a glance and a quick scan without opening the window
@@ -110,6 +112,8 @@ xcodebuild -project MacDeepClean.xcodeproj -scheme MacDeepClean \
 ```
 
 `./scripts/build-app.sh` builds the Release app into `build/MacDeepClean.app`, signed to run on your own Mac. Sharing it with other Macs needs a Developer ID signature and notarization, which this repository does not set up.
+
+The `MacDeepCleanAppStore` scheme builds the same app inside the App Sandbox. That build reads only the folders you choose in the standard macOS panel, remembers the choice, and shows startup items without changing them. Signing it needs your own team: pass `DEVELOPMENT_TEAM=<your team id>` to `xcodebuild`.
 
 The screenshots above come from the app itself, in demo mode: `./scripts/screenshots.sh` builds it and takes them again.
 

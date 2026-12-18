@@ -97,10 +97,6 @@ enum Fmt {
         count == 1 ? L("1 item") : L("%lld items", count)
     }
 
-    static func files(_ count: Int) -> String {
-        count == 1 ? L("1 file") : L("%lld files", count)
-    }
-
     static func date(_ date: Date?) -> String {
         guard let date else { return "—" }
         return date.formatted(Date.FormatStyle(date: .abbreviated, time: .omitted).locale(locale))

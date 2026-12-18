@@ -8,7 +8,6 @@ public struct FileEntry {
 
     public var isDirectory: Bool { (info.st_mode & S_IFMT) == S_IFDIR }
     public var isRegularFile: Bool { (info.st_mode & S_IFMT) == S_IFREG }
-    public var isSymbolicLink: Bool { (info.st_mode & S_IFMT) == S_IFLNK }
     /// Space really taken on disk.
     public var allocatedSize: Int64 { Int64(info.st_blocks) * 512 }
     public var logicalSize: Int64 { Int64(info.st_size) }
